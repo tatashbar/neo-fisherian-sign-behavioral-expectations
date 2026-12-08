@@ -1,0 +1,7 @@
+$ cd code && python3 -B r15b.py
+w=0.01 kappa closed 5.2866456911 quad 5.2866456911 | J closed 0.0284502612 quad 0.0284502612
+w=0.07 kappa closed 2.8097269261 quad 2.8097269261 | J closed 0.2539076908 quad 0.2539076908
+w=0.13 kappa closed 1.8054143118 quad 1.8054143118 | J closed 0.6421992927 quad 0.6421992927
+boxes 2933
+min margin U 14.222 (w~0.133)   min margin E 13.047 (w~0.133)   min kappa-J 1.0734
+## exit code 0, wall time 25.5 s

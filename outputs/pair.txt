@@ -1,0 +1,6 @@
+$ cd code && python3 -B pair.py
+fwd_pair False lam 0.1 a(1) 1.0 wind (np.int64(0), np.float64(0.2539331733485226)) (np.int64(0), np.float64(0.15720120234597))
+fwd_pair False lam 0.03 a(1) 1.0 wind (np.int64(0), np.float64(0.18349655062275294)) (np.int64(0), np.float64(0.28857228466270574))
+fwd_pair True lam 0.1 a(1) 1.0 wind (np.int64(-4), np.float64(0.2478388766411019)) (np.int64(0), np.float64(0.15720119541059782))
+fwd_pair True lam 0.03 a(1) 1.0 wind (np.int64(-4), np.float64(0.18185784621400145)) (np.int64(0), np.float64(0.28922720564129467))
+## exit code 0, wall time 3.4 s

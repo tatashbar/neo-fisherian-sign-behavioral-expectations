@@ -1,0 +1,3 @@
+$ cd code && python3 -B r9c.py
+N*: [cases, B' fails at N*, restricted Q fails at some level, min B' margin] {8: [1103, np.int64(638), 638, np.float64(-27017.58127724976)], 7: [146, np.int64(34), 34, np.float64(-1.6343871887097614)], 6: [186, np.int64(36), 36, np.float64(-1.016975975589785)], 5: [254, np.int64(38), 38, np.float64(-0.9036076564844727)], 4: [355, np.int64(35), 35, np.float64(-0.6681869150259067)], 3: [531, np.int64(25), 25, np.float64(-0.4419585637556679)], 2: [878, np.int64(14), 14, np.float64(-0.19133427944766615)]}
+## exit code 0, wall time 1265.9 s

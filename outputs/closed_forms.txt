@@ -1,0 +1,25 @@
+$ cd code && python3 -B closed_forms.py
+phis 0.73291563 phiu 1.3781955 beta*phis*phiu 1.0
+c* = 0.15653689
+Lemma F1: phis^2(1-phis)/den = 0.05473  phiu-phis = 0.6453
+rho 0.0 Nyquist limit +0.2701  MSV -0.1000
+rho 0.3 Nyquist limit +0.2656  MSV -0.2164
+rho 0.6 Nyquist limit +0.2990  MSV -0.9766
+rho 0.9 Nyquist limit +0.4097  MSV +1.2642
+rho 1.0 Nyquist limit +0.4922  MSV +1.0000
+c*(1+1/phiu) = 0.270118   (1+phiu)/(phiu-phis) = 3.68553
+pair prediction rho 0.3 0.3319
+pair prediction rho 0.6 0.3853
+pair prediction rho 0.9 0.4917
+blip at t=1 limit formula -0.07412
+2phis/(1+phis) = 0.845876
+1-sqrt(1-phis/(1-WMAX)) = 0.60741335
+theta_H: [('0.01', '0.028489'), ('0.02', '0.059157'), ('0.04', '0.1275'), ('0.06', '0.20588'), ('0.08', '0.29482'), ('0.10', '0.39423'), ('0.12', '0.50285'), ('0.13', '0.55973')] WMAX 0.580137
+fv.WMAX float 0.1335421843806508  true - float = 9.35e-17
+J(WMAX) = 0.67391
+grid points 621135  H share 0.6118  not-H & 2<=N*<=11 0.2530  not-H & N*>=12 0.1351  not-H & N*<=1 0.0000
+  N*>=12 below curve: theta max 0.1440, w min 0.0108
+theta on lower edge N=12 at WMAX 0.1443
+ln(A/D) at WMAX 1.87  divided by 0.03: 62.33
+top term bound C*w0^p = 1.11e-470
+## exit code 0, wall time 23.0 s

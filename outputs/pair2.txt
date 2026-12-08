@@ -1,0 +1,12 @@
+$ cd code && python3 -B pair2.py
+fwd_pair False lam 0.1 a(1) 1.0 wind (np.int64(0), np.float64(0.2539331733485226)) (np.int64(0), np.float64(0.15720120234597))
+fwd_pair False lam 0.03 a(1) 1.0 wind (np.int64(0), np.float64(0.18349655062275294)) (np.int64(0), np.float64(0.28857228466270574))
+fwd_pair True lam 0.1 a(1) 1.0 wind (np.int64(-4), np.float64(0.2478388766411019)) (np.int64(0), np.float64(0.15720119541059782))
+fwd_pair True lam 0.03 a(1) 1.0 wind (np.int64(-4), np.float64(0.18185784621400145)) (np.int64(0), np.float64(0.28922720564129467))
+lam 0.03 [np.float64(0.2881), np.float64(0.3507), np.float64(0.4043), np.float64(0.5099)]
+lam 0.01 [np.float64(0.2725), np.float64(0.3349), np.float64(0.389), np.float64(0.4958)]
+lam 0.005 [np.float64(0.0691), np.float64(0.1481), np.float64(0.2388), np.float64(0.3823)]
+formula k= 0 [np.float64(0.2701), np.float64(0.2656), np.float64(0.299), np.float64(0.4097)]
+formula k= 1 [np.float64(0.2701), np.float64(0.3319), np.float64(0.3853), np.float64(0.4917)]
+formula k= -1 [np.float64(0.2701), np.float64(0.2228), np.float64(0.2531), np.float64(0.3687)]
+## exit code 0, wall time 309.7 s

@@ -1,0 +1,3 @@
+$ cd code && python3 -B r8k.py
+N*: [cases, condition C holds, B holds numerically, C holds but B/eh fails] {8: [1100, np.int64(136), np.int64(464), np.int64(0)], 7: [146, np.int64(36), np.int64(112), np.int64(0)], 6: [186, np.int64(52), np.int64(150), np.int64(0)], 5: [254, np.int64(78), np.int64(216), np.int64(0)], 4: [355, np.int64(123), np.int64(320), np.int64(0)], 3: [531, np.int64(219), np.int64(506), np.int64(0)], 2: [878, np.int64(443), np.int64(864), np.int64(0)]}
+## exit code 0, wall time 118.6 s

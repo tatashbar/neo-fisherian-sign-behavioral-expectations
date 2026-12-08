@@ -1,0 +1,7 @@
+$ cd code && python3 -B r16a.py 0.125 0.2125 18 50 5
+theta 0.1250-0.2125: T1-T4 alone 0.9978 | Gamma alone 0.2656 | union 0.9978 | left for rho-boxes 0.0022
+## stderr
+<string>:48: RuntimeWarning: overflow encountered in divide
+code\r15a.py:26: RuntimeWarning: invalid value encountered in multiply
+  c=np.stack([s.lo*o.lo,s.lo*o.hi,s.hi*o.lo,s.hi*o.hi])
+## exit code 0, wall time 7.2 s

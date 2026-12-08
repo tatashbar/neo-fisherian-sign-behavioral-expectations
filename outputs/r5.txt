@@ -1,0 +1,18 @@
+$ cd code && python3 -B r5.py
+multi-crossing example, L= 13 crossings near rho= [0.5675 0.9   ]
+  rho=0.000 finite=-0.10439 formula=-0.10439
+  rho=0.557 finite=-0.00896 formula=-0.00896
+  rho=0.890 finite=+0.02652 formula=+0.02652
+  rho=0.578 finite=+0.00630 formula=+0.00630
+  rho=0.910 finite=-0.02214 formula=-0.02214
+  rho=1.000 finite=-0.43545 formula=-0.43545
+w= 0.02 patterns [(-1, 0), (-1, 1), (1, 0)]
+    [(np.float64(0.51), np.float64(0.9375))]
+w= 0.05 patterns [(-1, 0), (-1, 1), (1, 0)]
+    [(np.float64(0.39), np.float64(0.54)), (np.float64(0.53), np.float64(0.215)), (np.float64(0.55), np.float64(0.85))]
+w= 0.1 patterns [(-1, 0), (-1, 1), (1, 0)]
+    [(np.float64(0.43), np.float64(0.12)), (np.float64(0.57), np.float64(0.01)), (np.float64(0.59), np.float64(0.245)), (np.float64(0.61), np.float64(0.54)), (np.float64(0.63), np.float64(0.9075))]
+w= 0.13 patterns [(-1, 0), (-1, 1), (1, 0)]
+    [(np.float64(0.31), np.float64(0.805)), (np.float64(0.47), np.float64(0.5275)), (np.float64(0.61), np.float64(0.05)), (np.float64(0.63), np.float64(0.215)), (np.float64(0.65), np.float64(0.4275)), (np.float64(0.67), np.float64(0.6950000000000001))]
+eig A [0.72558647 1.36441353] 1/phs,1/phu 1.3644135250736888 0.7255864749263112
+## exit code 0, wall time 243.2 s

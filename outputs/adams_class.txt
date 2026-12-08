@@ -1,0 +1,21 @@
+$ cd code && python3 -B adams_class.py
+naive + RE at date 0 {0.0: np.float64(-0.1), 0.05: np.float64(-0.045), 0.3: np.float64(0.23), 0.6: np.float64(0.56), 0.9: np.float64(0.89), 1.0: np.float64(1.0)}
+  closed form rho - sigma*kappa*(1-rho): [-0.1, -0.045, 0.23, 0.56, 0.89, 1.0]
+naive + mix theta=0.5 at date 0 {0.0: np.float64(-0.4938), 0.05: np.float64(-0.4191), 0.3: np.float64(-0.0457), 0.6: np.float64(0.4025), 0.9: np.float64(0.8506), 1.0: np.float64(1.0)}
+naive + mix theta=0.9 at date 0 {0.0: np.float64(-0.1249), 0.05: np.float64(-0.0686), 0.3: np.float64(0.2126), 0.6: np.float64(0.5501), 0.9: np.float64(0.8875), 1.0: np.float64(1.0)}
+lam 0.3 a(1) 1.0 a(-1) 0.9999999999999996 wind 0 0 mindist 0.2670843687613018
+lam 0.1 a(1) 1.0 a(-1) 1.0000000000000004 wind 0 0 mindist 0.2670843687613018
+lam 0.03 a(1) 1.0 a(-1) 0.9999999999999982 wind 0 0 mindist 0.2670843687613018
+sticky-info(0.2) x naive {0.0: np.float64(-0.1609), 0.05: np.float64(-0.1609), 0.3: np.float64(-0.1609), 0.6: np.float64(-0.1609), 0.9: np.float64(-0.1609), 1.0: np.float64(-0.1609)}
+diagnostic(0.2) on naive {0.0: np.float64(1.2136), 0.05: np.float64(1.2136), 0.3: np.float64(1.2136), 0.6: np.float64(1.2136), 0.9: np.float64(1.2136), 1.0: np.float64(1.2136)}
+sticky-info(0.6) x naive {0.0: np.float64(-0.9766), 0.05: np.float64(-0.9766), 0.3: np.float64(-0.9766), 0.6: np.float64(-0.9766), 0.9: np.float64(-0.9766), 1.0: np.float64(-0.9766)}
+diagnostic(0.6) on naive {0.0: np.float64(-0.5252), 0.05: np.float64(-0.5252), 0.3: np.float64(-0.5252), 0.6: np.float64(-0.5252), 0.9: np.float64(-0.5252), 1.0: np.float64(-0.5252)}
+sticky-info(0.2) x adaptive .9 {0.0: np.float64(-0.1525), 0.05: np.float64(-0.1525), 0.3: np.float64(-0.1525), 0.6: np.float64(-0.1525), 0.9: np.float64(-0.1525), 1.0: np.float64(-0.1525)}
+diagnostic(0.2) on adaptive .9 {0.0: np.float64(0.976), 0.05: np.float64(0.976), 0.3: np.float64(0.976), 0.6: np.float64(0.976), 0.9: np.float64(0.976), 1.0: np.float64(0.976)}
+sticky-info(0.6) x adaptive .9 {0.0: np.float64(-0.6247), 0.05: np.float64(-0.6247), 0.3: np.float64(-0.6247), 0.6: np.float64(-0.6247), 0.9: np.float64(-0.6247), 1.0: np.float64(-0.6247)}
+diagnostic(0.6) on adaptive .9 {0.0: np.float64(-2.3114), 0.05: np.float64(-2.3114), 0.3: np.float64(-2.3114), 0.6: np.float64(-2.3114), 0.9: np.float64(-2.3114), 1.0: np.float64(-2.3114)}
+sticky-info(0.2) x nyq allpass lam=.2 {0.0: np.float64(45.3164), 0.05: np.float64(43.342), 0.3: np.float64(35.6278), 0.6: np.float64(29.4067), 0.9: np.float64(25.0685), 1.0: np.float64(23.8999)}
+diagnostic(0.2) on nyq allpass lam=.2 {0.0: np.float64(0.279), 0.05: np.float64(0.2776), 0.3: np.float64(0.2874), 0.6: np.float64(0.3417), 0.9: np.float64(0.4904), 1.0: np.float64(0.5917)}
+sticky-info(0.6) x nyq allpass lam=.2 {0.0: np.float64(0.6275), 0.05: np.float64(0.6119), 0.3: np.float64(0.5562), 0.6: np.float64(0.527), 0.9: np.float64(0.544), 1.0: np.float64(0.5688)}
+diagnostic(0.6) on nyq allpass lam=.2 {0.0: np.float64(0.2437), 0.05: np.float64(0.2461), 0.3: np.float64(0.2777), 0.6: np.float64(0.3706), 0.9: np.float64(0.5966), 1.0: np.float64(0.7467)}
+## exit code 0, wall time 18.3 s

@@ -1,0 +1,15 @@
+$ cd code && python3 -B checks2.py
+lam 0.3 a(1) 1.0 a(-1) 0.9999999999999996 wind 0 0 mindist 0.2670843687613018
+lam 0.1 a(1) 1.0 a(-1) 1.0000000000000004 wind 0 0 mindist 0.2670843687613018
+lam 0.03 a(1) 1.0 a(-1) 0.9999999999999982 wind 0 0 mindist 0.2670843687613018
+parity check: symbols with a(-1) outside band 2522 determinate among them 0
+mixture lam 0.5 adaptive gain 0.3 wind 1 0
+mixture lam 0.5 adaptive gain 0.9 wind -1 0
+mixture lam 0.2 adaptive gain 0.3 wind -1 0
+mixture lam 0.2 adaptive gain 0.9 wind -1 0
+mixture lam 0.05 adaptive gain 0.3 wind -1 0
+mixture lam 0.05 adaptive gain 0.9 wind -1 0
+blip at t=1 lam .03,.01,.005 -> [np.float64(-0.0757), np.float64(-0.0746), np.float64(-0.0744)]  limit formula -0.0741
+delayed permanent from t=1 lam .03,.01,.005 -> [np.float64(0.2228), np.float64(0.218), np.float64(0.0754)]  limit formula 0.221
+AR 0.6 lam .03,.01,.005 -> [np.float64(0.3061), np.float64(0.3013), np.float64(0.3002)]  limit formula 0.299
+## exit code 0, wall time 219.7 s

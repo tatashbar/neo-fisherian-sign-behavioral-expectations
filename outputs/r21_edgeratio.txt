@@ -1,0 +1,23 @@
+$ cd code/r21 && python3 -B edgeratio.py
+w 0.13354218438065088 J 0.673907
+  N 2 theta 0.6074 P_edge 0.438003 Prod 0.359044 ratio 1.2199151
+  N 4 theta 0.3734 P_edge 0.293788 Prod 0.177159 ratio 1.6583287
+  N 8 theta 0.2084 P_edge 0.111852 Prod 0.0422111 ratio 2.6498125
+  N 12 theta 0.1443 P_edge 0.0375431 Prod 0.0100096 ratio 3.7506868
+  N 24 theta 0.0750 P_edge 0.000961943 Prod 0.000132839 ratio 7.241403
+  N 48 theta 0.0382 P_edge 3.33286e-7 Prod 2.33127e-8 ratio 14.296345
+w 0.08 J 0.303806
+  N 2 theta 0.5491 P_edge 0.656121 Prod 0.587232 ratio 1.1173098
+  N 4 theta 0.3285 P_edge 0.541377 Prod 0.403921 ratio 1.3403044
+  N 8 theta 0.1805 P_edge 0.345282 Prod 0.189033 ratio 1.8265751
+  N 12 theta 0.1243 P_edge 0.209575 Prod 0.0882517 ratio 2.3747472
+  N 24 theta 0.0642 P_edge 0.0381307 Prod 0.00895834 ratio 4.2564482
+  N 48 theta 0.0326 P_edge 0.000767199 Prod 9.21394e-5 ratio 8.3265067
+w 0.03 J 0.0920527
+  N 2 theta 0.5056 P_edge 0.868981 Prod 0.835414 ratio 1.0401801
+  N 4 theta 0.2969 P_edge 0.817615 Prod 0.734836 ratio 1.1126489
+  N 8 theta 0.1615 P_edge 0.713297 Prod 0.566515 ratio 1.2590968
+  N 12 theta 0.1108 P_edge 0.617317 Prod 0.436398 ratio 1.4145729
+  N 24 theta 0.0570 P_edge 0.386429 Prod 0.199319 ratio 1.9387418
+  N 48 theta 0.0289 P_edge 0.132798 Prod 0.0415547 ratio 3.195744
+## exit code 0, wall time 11.4 s

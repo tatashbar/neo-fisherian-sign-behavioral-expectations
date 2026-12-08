@@ -1,0 +1,1155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={When Does a Rate Hike Backfire? Behavioral Expectation Operators, Interest-Rate Pegs and the Sign of the Inflation Response},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.25}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\phis}{\varphi_s}
+\newcommand{\phiu}{\varphi_u}
+\newcommand{\Ns}{N^{*}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\WMAX}{\bar w}
+\newcommand{\e}{\operatorname{e}}
+\newcommand{\wind}{\operatorname{wind}}
+
+\title{When Does a Rate Hike Backfire?\\ Behavioral Expectation Operators, Interest-Rate Pegs\\ and the Sign of the Inflation Response}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 8 December 2026}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\hyphenation{hyper-geo-metric mpmath Macro-eco-nomics Honka-pohja Carlstrom pa-ram-e-ters}
+\maketitle
+
+\begin{abstract}
+\noindent
+In the textbook New Keynesian model a credible rise in a pegged nominal interest rate raises inflation on impact, the neo-Fisherian sign, but only after an equilibrium has been selected among infinitely many. We ask what happens when the selection is done by expectations instead: households and firms form forecasts with a linear behavioral operator in the series-agnostic class of \hyperlink{cite.adams2026}{Adams} (\hyperlink{cite.adams2026}{2026}), and the peg equilibrium is unique and bounded. We prove four sets of results. First, for time-invariant (Toeplitz) operators that preserve constants, determinacy is equivalent to two winding conditions (a known criterion), a parity argument shows that they force the forecast's gain at the Nyquist frequency to lie between the two rational-expectations roots, and no family converging to rational expectations in norm is determinate. Second, every determinate member of that class gives the neo-Fisherian sign on impact for every autoregressive peg rise, permanent included, though not for every nonincreasing rate path; vanishing-friction limits, given by an explicit formula under regularity conditions, depend on the family, and for persistence below the stable root they never equal the minimum-state-variable equilibrium. Third, in Adams's wider class the sign is decided by attention at the announcement date: for causal operators exactly by one weight, and for operators with nonnegative weights by an if-and-only-if condition on higher-order attention, $\sum_k (E^k\mathbf 1)_0/\phis^k<\infty$. For a persistent hike no coarser inequality is possible: a universality theorem shows that the impact response can approximate, up to a scale factor, any continuous function of persistence. Fourth, for sticky information over a hybrid forecast we obtain a closed form through Heine's transformation and prove, at a standard calibration of the model, that the impact response changes sign at most once in persistence, from contractionary to expansionary, for every admissible attention rate and forward weight. The proof is computer-assisted. It combines hand-proved lemmas, among them an exact identity for the elasticity of the Fisherian resolvent and a closed form for the margin on every knife edge, with interval-arithmetic checks by computer: in the parameter window with attention rates between 0.03 and 0.61, a closed-form region proved by hand covers 61\% of the area, tables of 17{,}587 rectangles cover 25\%, and a subdivision into boxes covers the remaining 13.5\%; attention rates below 0.03 also rest on a computer evaluation. The box check runs in double precision with outward rounding and assumes the accuracy of the library's logarithm, exponential and power functions. At that calibration a peg rise is contractionary on impact at every persistence, the permanent rise included, if and only if one explicit series is positive.
+\end{abstract}
+
+\noindent\textbf{Keywords:} interest-rate pegs; neo-Fisherian effect; behavioral expectations; Toeplitz operators; determinacy; sticky information; computer-assisted proof.
+
+\noindent\textbf{JEL codes:} E31, E43, E52, E71, C62.
+
+\section{Introduction}\label{sec:intro}
+
+Can raising the nominal interest rate raise inflation? Under rational expectations the New Keynesian model gives an awkward answer. If the central bank pegs the nominal rate, the equilibrium is indeterminate, and the sign of the inflation response depends on which equilibrium one selects. The minimum-state-variable (MSV) selection gives the conventional sign for a transitory rise and the neo-Fisherian sign for a persistent one; other selections, such as the one emphasized by \hyperlink{cite.cochrane2017}{Cochrane} (\hyperlink{cite.cochrane2017}{2017}), give the neo-Fisherian sign throughout; and \hyperlink{cite.gls2018}{Gar{\'\i}n et~al.} (\hyperlink{cite.gls2018}{2018}), who study a change of the inflation target under a Taylor rule, where the equilibrium is unique, show that a sufficiently persistent rise in the target may require raising the nominal rate in the short run. The question of which sign is ``right'' is therefore a question about equilibrium selection, and a large literature argues that the answer should come from how people actually form expectations (\hyperlink{cite.gsw2019}{Garc{\'\i}a-Schmidt and Woodford}, \hyperlink{cite.gsw2019}{2019}; \hyperlink{cite.farhiwerning2019}{Farhi and Werning}, \hyperlink{cite.farhiwerning2019}{2019}; \hyperlink{cite.angeletoslian2018}{Angeletos and Lian}, \hyperlink{cite.angeletoslian2018}{2018}; \hyperlink{cite.gabaix2020}{Gabaix}, \hyperlink{cite.gabaix2020}{2020}; \hyperlink{cite.woodford2019}{Woodford}, \hyperlink{cite.woodford2019}{2019}).
+
+This paper takes that argument literally and asks a purely mathematical question. Suppose households and firms forecast every series with the same linear behavioral operator $E$, so that the one-period-ahead forecast of an impulse response $X$ is $EX$. This is the series-agnostic class of \hyperlink{cite.adams2026}{Adams} (\hyperlink{cite.adams2026}{2026}), whose examples include adaptive expectations, sticky information (\hyperlink{cite.mankiwreis2002}{Mankiw and Reis}, \hyperlink{cite.mankiwreis2002}{2002}), diagnostic expectations (\hyperlink{cite.bgs2018}{Bordalo et~al.}, \hyperlink{cite.bgs2018}{2018}), cognitive discounting (\hyperlink{cite.gabaix2020}{Gabaix}, \hyperlink{cite.gabaix2020}{2020}) and rational expectations itself. Adams assumes that current values are known and does not cover learning; we also allow operators with lagged information, and we treat mean-only constant-gain averaging, which as an operator on outcomes is his adaptive expectations. If the operator makes the peg determinate, the sign of the inflation response is no longer a selection: it is a property of $E$. Which operators give which sign, and for which rate paths?
+
+\paragraph{Results.} We give four groups of answers, each with proofs; the proof of the single-crossing theorem is computer-assisted. The results of Sections~\ref{sec:model} to~\ref{sec:positive} hold for general parameters $(\beta,\sigma,\kappa)$. The single-crossing theorem of Sections~\ref{sec:sticky} and~\ref{sec:cap} is proved at the calibration $\beta=0.99$, $\sigma=1$, $\kappa=0.1$, which is also used for all numerical illustrations.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Determinacy (Section~\ref{sec:det}).} For constant-preserving convolution operators, determinacy is equivalent to two winding numbers being zero; this is the known winding-number criterion, applied here to behavioral operators under a peg. A parity argument (Theorem~\ref{thm:parity}) shows that the forecast's gain at the Nyquist frequency must lie strictly between the two rational-expectations roots, $\phis<a(-1)<\phiu$. Rational expectations has $a(-1)=-1$, and a Fredholm-index argument (Theorem~\ref{thm:nogo}) shows that every family converging to rational expectations in operator norm is indeterminate for small friction. Determinate families that converge strongly on $\ell^p$, $1<p<\infty$, exist, and we construct one.
+
+\item \textbf{The sign in the convolution class (Section~\ref{sec:toeplitz}).} Every determinate constant-preserving convolution operator gives a strictly positive inflation response on impact to every autoregressive peg rise, permanent included (Theorem~\ref{thm:D}). So in this class behavioral frictions that restore determinacy also force the neo-Fisherian sign for every AR(1) path. The sign can fail for other paths, including nonincreasing ones (Proposition~\ref{prop:powers}). Under regularity conditions vanishing-friction limits are given by an explicit formula (Theorem~\ref{thm:F2}); they depend on the family, and for $\rho<\phis$ they are never the MSV equilibrium.
+
+\item \textbf{The announcement date decides (Sections~\ref{sec:wider}--\ref{sec:positive}).} Outside the convolution class the sign can flip. For causal operators the impact is exactly $\pi_0=-\sigma\kappa i_0/(\beta(e_{00}-\phis)(e_{00}-\phiu))$, so the sign is set by the single weight $e_{00}$ the announcement-date forecast puts on current outcomes (Theorem~\ref{thm:causal}). For operators with nonnegative weights, the conventional sign holds for every nonnegative rate path if and only if higher-order attention at the announcement fades faster than $\phis^k$ (Theorem~\ref{thm:P}). For the policy-relevant persistent hike there is no coarser sharp condition: the impact response, as a function of persistence, can approximate any continuous function up to a scale factor (Theorem~\ref{thm:U}), while a bounded-oscillation theorem limits the number of sign changes away from the knife edge (Theorem~\ref{thm:boundedosc}).
+
+\item \textbf{Sticky information over a hybrid (Sections~\ref{sec:sticky}--\ref{sec:cap}).} In the leading economic example we obtain the impact response in closed form through Heine's transformation of a basic hypergeometric series (Theorem~\ref{thm:S}) and prove, at the calibration, that it changes sign at most once in persistence, from contractionary to expansionary, for every admissible attention rate $\theta$ and forward weight $w$ (Theorem~\ref{thm:S7}). A peg rise is then contractionary on impact at every persistence, the permanent rise included, if and only if one explicit series is positive (Corollary~\ref{cor:T3}). The proof is computer-assisted. It combines a variation-diminishing bound, a factorization criterion, an exact identity for the elasticity of the Fisherian resolvent (Proposition~\ref{prop:identity}), a closed-form region covering 61\% of the parameter window $[0.03,0.61]\times(0,\WMAX)$ (Theorem~\ref{thm:Hregion}), an exact formula for the margin on every knife edge (Theorem~\ref{thm:E2}), a theorem for $\theta\le0.03$ that rests on a computer evaluation (Theorem~\ref{thm:S6}), corner tables checked in interval arithmetic, which cover 25\% of the window, and an interval check in double precision on the 13.5\% of the window that the closed-form region and the corner tables leave. The last check assumes the accuracy of the library's logarithm, exponential and power functions (Proposition~\ref{prop:cap}).
+\end{enumerate}
+
+\paragraph{Economic reading.} Three messages run through the results. First, behavioral frictions that are time-invariant and preserve constants do not rescue the conventional sign: if they make the peg determinate, they make every AR(1) peg rise neo-Fisherian on impact. Second, what does rescue the conventional sign is inattention at the moment of the announcement, and it must fade over horizons for the equilibrium to stay bounded; this is the structure shared by finite reflection, level-$k$ thinking and sticky information, and Proposition~\ref{prop:H2} shows that a causal, constant-preserving operator cannot deliver it without horizon dependence. Third, in the sticky-information model, when attention at the announcement is low enough that $\theta(1-w)<\phis$, a peg rise is contractionary on impact at most parameter values we computed, even when permanent; it backfires when expectations are close to attentive at the announcement or in thin slivers next to the knife edges where a horizon's weight equals $\phis$. Persistence matters through a single threshold.
+
+\paragraph{Methods.} The tools are Toeplitz and Fredholm theory (\hyperlink{cite.bottcher2006}{B{\"o}ttcher and Silbermann}, \hyperlink{cite.bottcher2006}{2006}; \hyperlink{cite.coburn1966}{Coburn}, \hyperlink{cite.coburn1966}{1966}), positive-operator theory (\hyperlink{cite.schaefer1974}{Schaefer}, \hyperlink{cite.schaefer1974}{1974}), total positivity (\hyperlink{cite.karlin1968}{Karlin}, \hyperlink{cite.karlin1968}{1968}), basic hypergeometric series (\hyperlink{cite.gasperrahman2004}{Gasper and Rahman}, \hyperlink{cite.gasperrahman2004}{2004}) and validated numerics (\hyperlink{cite.moore2009}{Moore et~al.}, \hyperlink{cite.moore2009}{2009}; \hyperlink{cite.tucker2011}{Tucker}, \hyperlink{cite.tucker2011}{2011}). The single-crossing theorem in Section~\ref{sec:sticky} is a computer-assisted proof in the sense of \hyperlink{cite.lanford1982}{Lanford} (\hyperlink{cite.lanford1982}{1982}), \hyperlink{cite.tucker2002}{Tucker} (\hyperlink{cite.tucker2002}{2002}) and \hyperlink{cite.hales2005}{Hales} (\hyperlink{cite.hales2005}{2005}): every inequality the computer checks is a hand-proved sufficient condition, and the checks use outward-rounded enclosures, in multiprecision interval arithmetic or in double precision with explicit widening (Section~\ref{sec:cap}). Two qualifications are stated where they arise: the dilogarithm values in the proof of Theorem~\ref{thm:S6} are padded point values, and the double-precision check of Proposition~\ref{prop:cap} assumes the accuracy of three library functions. We say throughout which statements are proved by hand, which are proved with a computer step, and which are numerical observations.
+
+\paragraph{Outline.} Section~\ref{sec:lit} reviews the literature. Section~\ref{sec:model} sets up the model and the operator classes. Sections~\ref{sec:det} and~\ref{sec:toeplitz} treat the convolution class. Section~\ref{sec:wider} moves to Adams's wider class, Section~\ref{sec:positive} to positive operators and persistent hikes, and Section~\ref{sec:sticky} to sticky information. Section~\ref{sec:cap} describes the computer-assisted step. Section~\ref{sec:learning} relates the results to learning. Section~\ref{sec:numerics} collects the numerical results and Section~\ref{sec:conclusion} concludes with open problems. Section~\ref{sec:ai} says how the work was carried out and lists the programs.
+
+\section{Related literature}\label{sec:lit}
+
+\paragraph{Neo-Fisherian effects.} The possibility that a rise in the nominal rate raises inflation has been argued from several angles. \hyperlink{cite.cochrane2017}{Cochrane} (\hyperlink{cite.cochrane2017}{2017}) reads the stable, quiet inflation at the zero bound as evidence that inflation is stable under a peg and follows the nominal rate. \hyperlink{cite.sgu2017}{Schmitt-Groh{\'e} and Uribe} (\hyperlink{cite.sgu2017}{2017}) build a model in which raising the nominal rate can help exit a liquidity trap. \hyperlink{cite.gls2018}{Gar{\'\i}n et~al.} (\hyperlink{cite.gls2018}{2018}) study a change of the inflation target under a Taylor rule, not an exogenous path of the rate, and select no equilibrium: raising the target may require raising the nominal rate in the short run, the more likely the more persistent the change and the more flexible prices are, and less likely in less forward-looking variants of the model. \hyperlink{cite.bilbiie2022}{Bilbiie} (\hyperlink{cite.bilbiie2022}{2022}) shows that the condition under which confidence-driven liquidity traps exist is the same one that makes rate increases expansionary and inflationary. \hyperlink{cite.cochrane2024}{Cochrane} (\hyperlink{cite.cochrane2024}{2024}) shows that inflation can be stable and determinate under a peg with rational expectations, and contrasts this with the classical view, which he attributes to \hyperlink{cite.friedman1968}{Friedman} (\hyperlink{cite.friedman1968}{1968}), that a peg is unstable under adaptive expectations. \hyperlink{cite.uribe2022}{Uribe} (\hyperlink{cite.uribe2022}{2022}) studies the effect econometrically. Our paper is purely theoretical: we take no position on the data and ask what behavioral expectation operators imply.
+
+\paragraph{Bounded rationality and forward guidance.} A closely related literature shows that limited reasoning or information about future policy attenuates its effects and can restore conventional signs. \hyperlink{cite.gsw2019}{Garc{\'\i}a-Schmidt and Woodford} (\hyperlink{cite.gsw2019}{2019}) introduce reflective equilibrium, the outcome of an explicit process in which beliefs are revised step by step from an initial naive conjecture, for example the expectations held before the policy change; they show that a commitment to keep the nominal rate low for a long time then leads neither to neo-Fisherian conclusions nor to implausibly strong effects of forward guidance. \hyperlink{cite.farhiwerning2019}{Farhi and Werning} (\hyperlink{cite.farhiwerning2019}{2019}) use level-$k$ thinking with incomplete markets. \hyperlink{cite.angeletoslian2018}{Angeletos and Lian} (\hyperlink{cite.angeletoslian2018}{2018}) relax common knowledge of the policy announcement, and \hyperlink{cite.angeletoslian2023}{Angeletos and Lian} (\hyperlink{cite.angeletoslian2023}{2023}) show that small frictions in social memory and intertemporal coordination remove the indeterminacy, which leaves the fundamental, or MSV, solution as the unique equilibrium, the one the Taylor principle selects. They note that this solution is neo-Fisherian for a sufficiently persistent rise in the nominal rate, and ask whether that property is robust to bounded rationality. \hyperlink{cite.gabaix2020}{Gabaix} (\hyperlink{cite.gabaix2020}{2020}) introduces cognitive discounting, and \hyperlink{cite.angeletoshuo2021}{Angeletos and Huo} (\hyperlink{cite.angeletoshuo2021}{2021}) show that incomplete information is equivalent to myopia combined with anchoring of current behavior to past behavior. \hyperlink{cite.woodford2019}{Woodford} (\hyperlink{cite.woodford2019}{2019}) studies finite planning horizons; \hyperlink{cite.dupraz2023}{Dupraz and Marx} (\hyperlink{cite.dupraz2023}{2023}) show that under finite planning horizons the peg is determinate exactly when foresight is low enough to remove the forward-guidance puzzle, and that with long-term learning too passive a policy produces unbounded inflation spirals rather than indeterminacy. The mechanism by which attenuated higher-order beliefs restore conventional effects is theirs. Our contribution is a set of exact characterizations over operator classes: necessary and sufficient conditions, impossibility results and closed forms. Within positive operators on outcomes, Theorem~\ref{thm:P} gives one necessary and sufficient condition for the conventional sign on impact, in terms of higher-order attention at the announcement, and Theorem~\ref{thm:U} shows that for persistent hikes no condition of this kind can decide the sign: the impact response can approximate any continuous function of persistence up to a scale factor.
+
+\paragraph{Behavioral expectation operators.} \hyperlink{cite.adams2026}{Adams} (\hyperlink{cite.adams2026}{2026}) studies linear behavioral expectation operators that are series-agnostic (his Property~1), as bounded operators on impulse responses, and gives determinacy conditions (his Theorems~1 to~3): a behavioral version of the Blanchard--Kahn condition, stated with the spectral radius of the operator, and a condition under which sunspots are admissible. For the New Keynesian model under a peg, his Proposition~3 shows that the solution is unique when expectations are strictly backward-looking. He does not study the sign of the response, vanishing-friction limits or winding numbers. Our Section~\ref{sec:model} adopts his framework, without his assumption that current values are known. Two rows of our Table~\ref{tab:apps}, the indeterminacy of the peg under sticky information and under diagnostic expectations, already follow from his analysis (his Table~3), and Section~\ref{sec:det} says how the table relates to his Proposition~3. Sticky information is due to \hyperlink{cite.mankiwreis2002}{Mankiw and Reis} (\hyperlink{cite.mankiwreis2002}{2002}) and diagnostic expectations to \hyperlink{cite.bgs2018}{Bordalo et~al.} (\hyperlink{cite.bgs2018}{2018}). \hyperlink{cite.cfp2015}{Carlstrom et~al.} (\hyperlink{cite.cfp2015}{2015}) show that in sticky-price models the effect of a transient peg can flip from highly expansionary to highly contractionary with small changes in its length, and that this does not happen with a sticky-information Phillips curve; in our model sticky information enters the expectation operator, not the Phillips curve.
+
+\paragraph{Learning.} Pegs are unstable under adaptive learning (\hyperlink{cite.howitt1992}{Howitt}, \hyperlink{cite.howitt1992}{1992}; \hyperlink{cite.evanshonkapohja2001}{Evans and Honkapohja}, \hyperlink{cite.evanshonkapohja2001}{2001}; \hyperlink{cite.evansmcgough2018}{Evans and McGough}, \hyperlink{cite.evansmcgough2018}{2018}), and \hyperlink{cite.mccallum2007}{McCallum} (\hyperlink{cite.mccallum2007}{2007}) relates E-stability to determinacy. The convergence of a belief-revision process such as that of \hyperlink{cite.gsw2019}{Garc{\'\i}a-Schmidt and Woodford} (\hyperlink{cite.gsw2019}{2019}) is close to the question of expectational stability studied by \hyperlink{cite.evanshonkapohja2001}{Evans and Honkapohja} (\hyperlink{cite.evanshonkapohja2001}{2001}), and \hyperlink{cite.gibbsmcclung2023}{Gibbs and McClung} (\hyperlink{cite.gibbsmcclung2023}{2023}) tie the question whether a model predicts a forward-guidance puzzle to iterative E-stability. Section~\ref{sec:learning} records how learnability and the sign line up under least-squares learning.
+
+\paragraph{Determinacy via winding numbers.} \hyperlink{cite.blanchardkahn1980}{Blanchard and Kahn} (\hyperlink{cite.blanchardkahn1980}{1980}) count unstable roots. \hyperlink{cite.onatski2006}{Onatski} (\hyperlink{cite.onatski2006}{2006}) gives a winding-number criterion for linear rational-expectations models, and \hyperlink{cite.alsadoon2020}{Al-Sadoon} (\hyperlink{cite.alsadoon2020}{2026}) develops the spectral approach. \hyperlink{cite.amrs2026}{Auclert et~al.} (\hyperlink{cite.amrs2026}{2026}) prove that sequence-space Jacobians of stationary models are quasi-Toeplitz. They show that a zero winding number of the symbol is exactly the condition for a unique solution in the Toeplitz case and is necessary in the quasi-Toeplitz case, and that Jacobians modified by expectations matrices, such as cognitive discounting and sticky expectations, stay quasi-Toeplitz. They do not study interest-rate pegs or the sign of responses. Our Theorem~\ref{thm:A} is this known criterion, applied to behavioral operators under a peg; it follows from the Gohberg--Krein index theorem and Coburn's lemma (\hyperlink{cite.coburn1966}{Coburn}, \hyperlink{cite.coburn1966}{1966}; \hyperlink{cite.bottcher2006}{B{\"o}ttcher and Silbermann}, \hyperlink{cite.bottcher2006}{2006}). We did not find an earlier statement of the parity condition, the no-go theorem for norm convergence or the Nyquist selection.
+
+\paragraph{Computer-assisted proofs.} Rigorous computation with interval arithmetic has settled several problems in analysis and geometry (\hyperlink{cite.lanford1982}{Lanford}, \hyperlink{cite.lanford1982}{1982}; \hyperlink{cite.tucker2002}{Tucker}, \hyperlink{cite.tucker2002}{2002}; \hyperlink{cite.hales2005}{Hales}, \hyperlink{cite.hales2005}{2005}); see \hyperlink{cite.moore2009}{Moore et~al.} (\hyperlink{cite.moore2009}{2009}) and \hyperlink{cite.tucker2011}{Tucker} (\hyperlink{cite.tucker2011}{2011}) for the method. We use the multiprecision interval arithmetic of the mpmath library (\hyperlink{cite.mpmath}{{The mpmath development team}}, \hyperlink{cite.mpmath}{2023}) and double-precision arithmetic with explicit outward rounding.
+
+\paragraph{What is new here.} The winding-number criterion (Theorem~\ref{thm:A}) is known. Two rows of Table~\ref{tab:apps} follow from \hyperlink{cite.adams2026}{Adams} (\hyperlink{cite.adams2026}{2026}), that enough cognitive discounting makes a peg determinate is in \hyperlink{cite.gabaix2020}{Gabaix} (\hyperlink{cite.gabaix2020}{2020}), and the learnability half of Proposition~\ref{prop:L} is classical. We did not find an earlier statement of the following results: the parity and Nyquist conditions (Theorem~\ref{thm:parity}, Corollary~\ref{cor:nyquist}); the no-go theorem for norm convergence (Theorem~\ref{thm:nogo}); the sign and limit results in the convolution class (Theorems~\ref{thm:D} and~\ref{thm:F2}, Corollary~\ref{cor:nyqsel}, Proposition~\ref{prop:powers}); the announcement-date results (Theorems~\ref{thm:causal}, \ref{thm:H4} and~\ref{thm:P}); universality (Theorem~\ref{thm:U}); and the closed form and the single-crossing theorem for sticky information over a hybrid forecast (Theorems~\ref{thm:S} and~\ref{thm:S7}).
+
+\section{Model and operator classes}\label{sec:model}
+
+\subsection{Impulse-response space}
+A variable's response to news at date $0$ is a sequence $X=(X_0,X_1,\dots)$, with zeros before date $0$. A one-period-ahead expectation operator $E$ maps $X$ to $(EX)_n$, the horizon-$n$ forecast of $X_{n+1}$. Rational expectations is the forward shift $F$, $(FX)_n=X_{n+1}$. Following \hyperlink{cite.adams2026}{Adams} (\hyperlink{cite.adams2026}{2026}), $E$ is \emph{series-agnostic}: the same $E$ applies to every series. Adams also assumes that current values are known; we do not impose this, so that operators with lagged information are included. All operators are bounded on $\ell^\infty$ and, where stated, on $\ell^p$.
+
+\subsection{The New Keynesian model under a peg}
+With rates measured as deviations from the old steady state, the IS and Phillips curves are
+\begin{equation}\label{eq:model}
+x = Ex - \sigma(i - E\pi), \qquad \pi = \beta E\pi + \kappa x,
+\end{equation}
+where $i$ is the pegged rate path, given in $\ell^p$, or in $\ell^\infty$ for a permanent rise. Let $\phis<1<\phiu$ be the roots of
+\[
+(1-\varphi)(1-\beta\varphi)=\sigma\kappa\varphi,\qquad\text{so that}\qquad \beta(\varphi-\phis)(\varphi-\phiu)=(1-\varphi)(1-\beta\varphi)-\sigma\kappa\varphi,
+\]
+and $\beta\phis\phiu=1$. At the calibration $\phis=0.7329$ and $\phiu=1.3782$.
+
+\begin{lemma}[Reduction]\label{lem:reduction}
+$(x,\pi)$ solves \eqref{eq:model} if and only if
+\begin{equation}\label{eq:reduced}
+\beta(E-\phis)(E-\phiu)\pi=-\sigma\kappa\, i,\qquad x=(I-\beta E)\pi/\kappa .
+\end{equation}
+A unique bounded equilibrium exists for every bounded rate path if and only if $E-\phis$ and $E-\phiu$ are both invertible. In that case, with $c^*:=\sigma\kappa/(\beta(\phiu-\phis))>0$,
+\begin{equation}\label{eq:pf}
+\pi = c^*\big[(E-\phis)^{-1}i+(\phiu-E)^{-1}i\big].
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Phillips curve gives $x=(I-\beta E)\pi/\kappa$. Substituting into the IS curve gives $(I-E)(I-\beta E)\pi/\kappa-\sigma E\pi=-\sigma i$. Every operator here is a polynomial in $E$, so they commute and the factorization is exact. Two commuting bounded operators have an invertible product if and only if each is invertible. The partial fractions follow from $1/((e-\phis)(e-\phiu))=[1/(e-\phis)-1/(e-\phiu)]/(\phis-\phiu)$.
+\end{proof}
+
+We call the peg \emph{determinate} when both $E-\phis$ and $E-\phiu$ are invertible, and the impact response \emph{Keynesian} (conventional) if $\pi_0<0$ for a rate rise and \emph{Fisherian} if $\pi_0>0$.
+
+\subsection{Operator classes}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Convolution class $\T$.} $(EX)_n=\sum_k e_kX_{n+k}$ with real $e_k$, $\sum|e_k|<\infty$, and $X_m=0$ for $m<0$. This is the Toeplitz operator $T(a)$ with symbol $a(t)=\sum_k e_kt^{-k}$, so $t^{-1}$ is a one-period lead and rational expectations is $a(t)=t^{-1}$. The operator is \emph{constant-preserving} if $a(1)=\sum_k e_k=1$. Examples: adaptive expectations with gain $\theta$, $a=\theta/(1-(1-\theta)t)$; lagged naive forecasts, $a=t$; current naive forecasts, $a=1$. Cognitive discounting $mt^{-1}$ lies in $\T$ but is not constant-preserving.
+\item \textbf{Adams's class $\mathcal A$.} Bounded operators on impulse-response space, $(EX)_n=\sum_mE_{nm}X_m$, whose weights may depend on the horizon $n$ since the news. Sticky information $E=DF$ with $D=\operatorname{diag}(d_n)$, $d_n\to1$, and diagnostic expectations are of the form $F+K$ with $K$ compact. The class contains $\T$ and its compact perturbations.
+\item \textbf{Positive operators.} $E_{nm}\ge0$ with $\sup_n\sum_mE_{nm}<\infty$.
+\item \textbf{First-order operators.} $(EX)_n=\alpha_nX_n+\gamma_nX_{n+1}$, $\alpha_n,\gamma_n\ge0$: a horizon-dependent mix of naive and rational one-step forecasts.
+\item \textbf{Sticky information over a hybrid.} The first-order operator with $\alpha_n=d_nA$, $\gamma_n=d_nw$, $A=1-w$, $d_n=1-q^{n+1}$, $q=1-\theta$. A fraction $d_n$ of households and firms have updated since the news and use the hybrid forecast $AX_n+wX_{n+1}$; the rest forecast no change. Admissibility is $0<w<\WMAX:=(1-\phis)/2$, which makes the tail determinate.
+\end{itemize}
+
+\section{Determinacy in the convolution class}\label{sec:det}
+
+\begin{theorem}[Winding-number criterion]\label{thm:A}
+Let $a$ be a continuous symbol in the Wiener algebra and $\varphi\in\R$. Then $T(a)-\varphi$ is invertible on $\ell^p$, $1\le p\le\infty$, if and only if $a(t)\neq\varphi$ on the unit circle $\mathbb T$ and $\wind(a-\varphi,0)=0$. If the winding number is negative, the kernel has dimension $-\wind$; if positive, the operator is injective but not onto. Hence the peg is determinate if and only if both $a-\phis$ and $a-\phiu$ have no zero on $\mathbb T$ and winding number zero.
+\end{theorem}
+\begin{proof}
+This is the Gohberg--Krein index theorem, $\operatorname{ind}T(b)=-\wind b$ for invertible continuous $b$, together with Coburn's lemma that a nonzero Toeplitz operator has trivial kernel or dense range (\hyperlink{cite.coburn1966}{Coburn}, \hyperlink{cite.coburn1966}{1966}; \hyperlink{cite.bottcher2006}{B{\"o}ttcher and Silbermann}, \hyperlink{cite.bottcher2006}{2006}). Apply it to $b=a-\varphi$.
+\end{proof}
+
+Theorem~\ref{thm:A} is the known winding-number criterion for Toeplitz operators, used for linear rational-expectations models by \hyperlink{cite.onatski2006}{Onatski} (\hyperlink{cite.onatski2006}{2006}) and for sequence-space Jacobians by \hyperlink{cite.amrs2026}{Auclert et~al.} (\hyperlink{cite.amrs2026}{2026}); what is specific here is its application to the two factors of the peg system. A negative winding means bounded sunspots; a positive winding means the solution is unique but explodes for generic paths. The following parity condition is the workhorse.
+
+\begin{theorem}[Parity]\label{thm:parity}
+Let $a$ be continuous with real Fourier coefficients and let $\varphi\in\R$ not lie on $a(\mathbb T)$. Then
+\[
+\wind(a-\varphi)\equiv \mathbf 1\{a(-1)<\varphi\}-\mathbf 1\{a(1)<\varphi\}\pmod 2 .
+\]
+\end{theorem}
+\begin{proof}
+Real coefficients give $a(e^{-i\omega})=\overline{a(e^{i\omega})}$, so the lower half-circle contributes the same change of argument as the upper half. On $\omega\in[0,\pi]$ the function $a-\varphi$ starts and ends on the real axis, so its change of argument is $m\pi$ for an integer $m$, and $m$ is odd exactly when $a(1)-\varphi$ and $a(-1)-\varphi$ have opposite signs. The winding number is $2m\pi/2\pi=m$.
+\end{proof}
+
+\begin{corollary}[Nyquist condition]\label{cor:nyquist}
+If $a(1)=1$, the peg is determinate only if $\phis<a(-1)<\phiu$, where $a(-1)=\sum_k(-1)^ke_k$ is the forecast's gain at the Nyquist frequency. The condition depends only on the model's rational-expectations roots, and it extends to $\T+\text{compact}$ because the Fredholm index is invariant under compact perturbation.
+\end{corollary}
+\begin{proof}
+Since $\phis<1<\phiu$, we have $a(1)>\phis$ and $a(1)<\phiu$. Winding zero requires even parity, so $a(-1)>\phis$ and $a(-1)<\phiu$.
+\end{proof}
+
+\begin{table}[!htb]
+\centering
+\caption{Peg outcomes for common operators (Theorem~\ref{thm:A}, Corollary~\ref{cor:nyquist}).}\label{tab:apps}
+\begin{tabular}{lll}
+\toprule
+Operator & $a(-1)$ & Peg outcome\\
+\midrule
+Rational expectations, $a=t^{-1}$ & $-1$ & indeterminate (one sunspot)\\
+Lagged naive, $a=t$ & $-1$ & unique but explosive\\
+Adaptive, gain $\theta$ & $\theta/(2-\theta)$ & determinate iff $\theta/(2-\theta)>\phis$\\
+Current naive, $a=1$ & $1$ & determinate, $\pi=i$\\
+Sticky information ($F$+compact) & $-1$ & indeterminate\\
+Diagnostic expectations ($F$+rank one) & $-1$ & indeterminate\\
+Cognitive discounting $mt^{-1}$ & n/a & determinate iff $m<\phis$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:apps} lists applications. The lagged-naive row is the classical instability of a peg under backward-looking expectations (\hyperlink{cite.howitt1992}{Howitt}, \hyperlink{cite.howitt1992}{1992}); \hyperlink{cite.cochrane2024}{Cochrane} (\hyperlink{cite.cochrane2024}{2024}) attributes this view to \hyperlink{cite.friedman1968}{Friedman} (\hyperlink{cite.friedman1968}{1968}) and illustrates it in a model with $\pi^e_t=\pi_{t-1}$. The rows for sticky information and diagnostic expectations already follow from the analysis of \hyperlink{cite.adams2026}{Adams} (\hyperlink{cite.adams2026}{2026}); here they are special cases of Theorem~\ref{thm:nogo} below. For a causal operator, such as the adaptive and the lagged-naive one, the peg system is lower triangular and has exactly one solution sequence. Proposition~3 of \hyperlink{cite.adams2026}{Adams} (\hyperlink{cite.adams2026}{2026}) shows that with strictly backward-looking expectations there cannot be several solutions; the table reports whether the one solution is bounded for every bounded rate path. For cognitive discounting with $m\in[0,1)$, determinacy holds iff $m<\phis$, equivalently $(1-m)(1-\beta m)>\sigma\kappa m$. This is the series-agnostic version, in which the same discount $m$ applies to every expectation, expected inflation in the real rate included. It is not the model of \hyperlink{cite.gabaix2020}{Gabaix} (\hyperlink{cite.gabaix2020}{2020}), which has two discount factors $M$ and $M^f$; for that model the determinacy condition under a peg, which is Proposition~3 of \hyperlink{cite.gabaix2020}{Gabaix} (\hyperlink{cite.gabaix2020}{2020}) with the coefficients of the policy rule set to zero, is \mbox{$(1-M)(1-\beta M^f)>\sigma\kappa$}.
+
+\begin{theorem}[No determinacy under norm convergence]\label{thm:nogo}
+Let $E_\lambda$ be bounded operators on $\ell^p$ with $\|E_\lambda-F\|\to0$ as $\lambda\to0$, or with $E_\lambda-F$ compact. Then for all small $\lambda$ (respectively all $\lambda$), $E_\lambda-\phis$ is Fredholm of index $+1$ and has a nonzero kernel. The peg then has a bounded nonzero equilibrium with an unchanged rate path.
+\end{theorem}
+\begin{proof}
+We have $F-\phis=T(t^{-1}-\phis)$, and the symbol $t^{-1}(1-\phis t)$ winds $-1$ times around $0$. So $F-\phis$ is Fredholm of index $+1$, and by Coburn's lemma its kernel is one-dimensional, spanned by $(\phis^n)$. The Fredholm index is locally constant in norm and invariant under compact perturbation, so $E_\lambda-\phis$ has index $+1$, and its kernel is at least one-dimensional. A kernel vector $\pi$ gives a nonzero bounded solution of \eqref{eq:reduced} with $i=0$.
+\end{proof}
+
+In $\T$ the operator norm of $T(a)-T(b)$ on $\ell^2$ is $\sup_{\mathbb T}|a-b|$, so a determinate constant-preserving family that converges to rational expectations must keep $a_\lambda(-1)$ inside $(\phis,\phiu)$ while $a_\lambda\to t^{-1}$ elsewhere: it can converge only strongly, never at the Nyquist frequency. Such families exist.
+
+\begin{proposition}[A determinate all-pass family]\label{prop:allpass}
+For $\lambda\in(0,1)$ let $c=1-\lambda$ and $E_\lambda=T\big((1+ct^{-1})/(1+ct)\big)$. Then $E_\lambda$ is constant-preserving, its symbol has modulus one on $\mathbb T$ with $a_\lambda(-1)=1$, $E_\lambda\to F$ strongly on $\ell^p$ for $1<p<\infty$ and on $c_0$ (but not on $\ell^1$ or $\ell^\infty$) as $\lambda\to0$, and the peg is determinate for every $\lambda\in(0,1)$.
+\end{proposition}
+\begin{proof}
+Write $E_\lambda-\varphi=T(m_\varphi)T(1/q)$ with $q(t)=1+ct$ and $m_\varphi(t)=(1-\varphi)+ct^{-1}-\varphi ct=-t^{-1}p(t)$, $p(t)=\varphi ct^2-(1-\varphi)t-c$; the factorization is exact because $1/q$ is analytic in the disc. For $\varphi=\phis$: $p(1)=-(1-\phis)(1+c)<0$, $p(-1)=(1-\phis)(1-c)>0$ and the leading coefficient is positive, so $p$ has one root in $(-1,1)$ and one above $1$. For $\varphi=\phiu$: $p(1)>0$, $p(-1)<0$, so one root lies in $(-1,1)$ and one below $-1$. In both cases $m_\varphi=-t^{-1}\varphi c(t-r_1)(t-r_2)$ with $|r_1|<1<|r_2|$ has winding number $0$ and a canonical Wiener--Hopf factorization, so $T(m_\varphi)$ is invertible; $T(1/q)$ is invertible because $q$ has no zero in the closed disc. For the convergence, $(E_\lambda X)_n=cX_{n+1}+(1-c^2)\sum_{m\ge0}(-c)^mX_{n-m}$, so the operators have norm at most $1+2c\le3$ on every $\ell^p$. On a finitely supported $x$ the lag part has $\ell^p$ norm at most $(1-c^2)(1-c^p)^{-1/p}\|x\|_1$, which tends to $0$ for $p>1$, and sup norm at most $(1-c^2)\|x\|_1$, while $c\to1$ in the lead part; strong convergence on $\ell^p$, $1<p<\infty$, and on $c_0$ follows by density. On $\ell^\infty$ the sequence $x=(1,-1,1,\dots)$ has $\|(E_\lambda-F)x\|_\infty=2$ for every $\lambda$, and on $\ell^1$ the unit sequence $\delta_0=(1,0,0,\dots)$ has $\|(E_\lambda-F)\delta_0\|_1=1+c$.
+\end{proof}
+
+A family that bends the symbol at low frequencies, where economists would naturally place a friction, fails parity: its winding jumps between $+1$ and $-1$ and is never zero. Determinacy of a constant-preserving operator in $\T$ therefore requires a distortion at the Nyquist frequency, a feature that is hard to motivate economically and that drives the results of the next section.
+
+\section{The sign in the convolution class}\label{sec:toeplitz}
+
+\begin{theorem}[Fisherian impact]\label{thm:D}
+Let $E=T(a)\in\T$ be real, with Wiener symbol, constant-preserving and determinate. Let $i_n=\Delta\rho^n$ with $\Delta>0$ and $\rho\in[0,1]$, where $\rho=1$ is a permanent rise taken in $\ell^\infty$. Then
+\[
+\pi_0=c^*\Delta\Big[\frac1{G_s(\rho)}+\frac1{G_u(\rho)}\Big]>0,
+\]
+where $G_s(\rho)=\exp\big(\ell^s_0+\sum_{m\ge1}\ell^s_{-m}\rho^m\big)$, $\ell^s$ are the Fourier coefficients of $\log(a-\phis)$, and $G_u$ is defined in the same way from $\log(\phiu-a)$. For $\rho=1$ the long-run response is $\pi_\infty=\Delta$.
+\end{theorem}
+\begin{proof}
+By determinacy and Theorem~\ref{thm:parity}, $a(\pm1)\in(\phis,\phiu)$, so $b_s:=a-\phis$ and $b_u:=\phiu-a$ are positive at $t=\pm1$ and have winding number zero. Each therefore has a continuous logarithm that is real at $t=1$ and conjugate-symmetric, with real Fourier coefficients in the Wiener algebra by the Wiener--L\'evy theorem. Factor $b=b_-b_+$ with $b_\pm=\exp(\text{analytic and anti-analytic parts of }\log b)$. Then $T(b)^{-1}=T(1/b_+)T(1/b_-)$. Row $0$ of $T(1/b_+)$ is $1/b_+(0)$ times the first unit vector, and $T(1/b_-)$ applied to $(\rho^n)$ returns $(\rho^n)/b_-(1/\rho)$ in coordinate $0$. So $(T(b)^{-1}i)_0=\Delta/(b_+(0)b_-(1/\rho))=\Delta/G(\rho)$, which is the exponential of a real number and hence positive. Substitute into \eqref{eq:pf}. For $\rho=1$ use the same identity on $\ell^\infty$, where it holds because both factors are invertible there. The long run follows from $a(1)=1$.
+\end{proof}
+
+So in $\T$, behavioral expectations can remove the indeterminacy only by making forecasts treat period-to-period zigzags as persistent, and every such operator gives the neo-Fisherian sign on impact for every AR(1) peg rise. For general paths the impact is $\pi_0=c^*\langle k^s+k^u,i\rangle$ with explicit kernels, and the sign can fail for anticipated paths that are not AR(1), monotone ones included (Section~\ref{sec:numerics}, Proposition~\ref{prop:powers}).
+
+\begin{corollary}[The limit is not MSV]\label{cor:notMSV}
+Under rational expectations the MSV impact of an AR(1) peg is $\pi_0^{\rm MSV}=-\sigma\kappa/(\beta(\rho-\phis)(\rho-\phiu))$, which is negative for $\rho<\phis$ and has a pole at $\phis$. Since every determinate constant-preserving member of $\T$ gives $\pi_0>0$, no family of determinate constant-preserving operators in $\T$ converges to the MSV equilibrium for any $\rho<\phis$, in any topology in which impact responses converge.
+\end{corollary}
+\begin{proof}
+Under rational expectations a solution of the form $\pi_n=b\,i_n$ with $i_n=\rho^n$ has $F\pi=\rho\pi$, so \eqref{eq:reduced} gives $\beta(\rho-\phis)(\rho-\phiu)b=-\sigma\kappa$. For $\rho<\phis$ both factors are negative, so $b<0$. By Theorem~\ref{thm:D} the impact responses of determinate constant-preserving members of $\T$ are positive, so they cannot converge to a negative number.
+\end{proof}
+
+\begin{theorem}[Vanishing-friction limits]\label{thm:F2}
+Let $a_\lambda$ be real, constant-preserving and determinate symbols in $\T$ such that (i) $a_\lambda\to t^{-1}$ uniformly on compact subsets of $\mathbb T\setminus Z$ for a finite set $Z$; (ii) $a_\lambda$ stays a uniform distance from $\phis$ and $\phiu$ and $\sup|a_\lambda|$ is bounded; (iii) the continuous logarithms $L_\lambda^s$ of $a_\lambda-\phis$ and $L^u_\lambda$ of $\phiu-a_\lambda$, real at $t=1$, are uniformly bounded. Then for $\rho\in[0,1)$, along any subsequence on which $L_\lambda$ converges almost everywhere,
+\[
+\frac{\pi_0}{\Delta}\to c^*\Big[\exp\Big(-\frac1{2\pi}\int_{-\pi}^{\pi}\frac{L^s(\omega)\,d\omega}{1-\rho e^{i\omega}}\Big)+\exp\Big(-\frac1{2\pi}\int_{-\pi}^{\pi}\frac{L^u(\omega)\,d\omega}{1-\rho e^{i\omega}}\Big)\Big],
+\]
+and the limits $L^s,L^u$ differ from the rational-expectations logarithms only by $2\pi i\,n(\omega)$ for an integer-valued step function $n$, odd in $\omega$, that jumps only on $Z$.
+\end{theorem}
+\begin{proof}
+By the proof of Theorem~\ref{thm:D}, $(T(b)^{-1}v_\rho)_0=\exp(-(\ell_0+\sum_{m\ge1}\ell_{-m}\rho^m))$, and the exponent equals $(2\pi)^{-1}\int L(\omega)\sum_{m\ge0}(\rho e^{i\omega})^m\,d\omega$. For $\rho<1$ the kernel $1/(1-\rho e^{i\omega})$ is bounded, so (iii) and dominated convergence give the limit. On each arc of $\mathbb T\setminus Z$, (i) and continuity of the argument make $L_\lambda$ converge to the rational-expectations logarithm up to a constant multiple of $2\pi i$; conjugate symmetry makes the step function odd.
+\end{proof}
+
+\begin{corollary}[Nyquist selection]\label{cor:nyqsel}
+Put the branch cut of the rational-expectations logarithm at $t=-1$. If the family repairs the winding only at the Nyquist frequency ($n\equiv0$), the limit is
+\[
+\pi_0^{\lim}=\frac{\sigma\kappa(1+\phiu)}{\beta(\phiu-\phis)(1+\rho)(\phiu-\rho)}\,\Delta>0 .
+\]
+More generally the $\phis$ term is $(1+\rho)^{2n(\pi^-)-1}\prod_j|1-\rho e^{i\omega_j}|^{-2\Delta n_j}$, where $\Delta n_j$ are the jumps of $n$ at the points $\omega_j\in[0,\pi)$, the jump at $\omega_j=0$ being $n(0^+)$. For a one-period hike ($\rho=0$) every limit equals $c^*(1+1/\phiu)\Delta$.
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{thm:F2} expand $1/(1-\rho e^{i\omega})=\sum_{m\ge0}\rho^me^{im\omega}$. With the cut at $t=-1$ the rational-expectations logarithms on $(-\pi,\pi)$ are $L^s=-i\omega+\log(1-\phis e^{i\omega})$ and $L^u=\ln\phiu+\log(1-e^{-i\omega}/\phiu)$. Since $(2\pi)^{-1}\int_{-\pi}^{\pi}(-i\omega)e^{im\omega}\,d\omega=-(-1)^m/m$ for $m\ge1$, the term $-i\omega$ contributes $\sum_{m\ge1}(-1)^{m+1}\rho^m/m=\ln(1+\rho)$ to $(2\pi)^{-1}\int L^s(\omega)/(1-\rho e^{i\omega})\,d\omega$, while $\log(1-\phis e^{i\omega})$ has only positive frequencies and contributes nothing; $L^u$ contributes $\ln\phiu-\sum_{j\ge1}\rho^j/(j\phiu^j)=\ln(\phiu-\rho)$. So the limit is $c^*[1/(1+\rho)+1/(\phiu-\rho)]\Delta$, which is the displayed formula. A step $2\pi i\,n(\omega)$ with $n$ odd multiplies the $\phis$ term by $\exp\big(2\sum_{m\ge1}\rho^m\int_0^\pi n(\omega)\sin(m\omega)\,d\omega\big)$. With $\int_{\omega_j}^\pi\sin(m\omega)\,d\omega=(\cos m\omega_j-(-1)^m)/m$, $\sum_{m\ge1}\rho^m\cos(m\omega)/m=-\ln|1-\rho e^{i\omega}|$ and $\sum_j\Delta n_j=n(\pi^-)$, this factor is $(1+\rho)^{2n(\pi^-)}\prod_j|1-\rho e^{i\omega_j}|^{-2\Delta n_j}$. At $\rho=0$ only the means of the logarithms enter, which are $0$ and $\ln\phiu$ for every such step.
+\end{proof}
+
+So the limit depends on the frequencies at which the family repairs the winding number. Every attainable limit is positive and finite for $\rho\in[0,1)$, so none is the MSV equilibrium for $\rho<\phis$, where the MSV impact is negative.
+
+\section{Adams's wider class: the announcement date decides}\label{sec:wider}
+
+Outside $\T$ the forecast at the announcement date is no longer tied to the rest of the operator by a symbol. Split $E$ at date $0$: $e_{00}$ is the weight of the date-0 forecast on $X_0$, $r$ the rest of row $0$, $c$ the rest of column $0$ and $E_{11}$ the remaining block. $E$ is \emph{causal} if $(EX)_n=\sum_{m\le n}E_{nm}X_m$, so $r=0$.
+
+\begin{proposition}[Exact constant preservation]\label{prop:G1}
+If $E\mathbf 1=\mathbf 1$ on the impulse-response space and the peg is determinate, a permanent rise $\Delta$ gives $\pi_n=\Delta$ and $x_n=(1-\beta)\Delta/\kappa$ for all $n\ge0$.
+\end{proposition}
+\begin{proof}
+The constant path solves both equations of \eqref{eq:model}; by determinacy it is the equilibrium.
+\end{proof}
+
+Operators in $\T$ generally have $E\mathbf 1\ne\mathbf 1$, because their lags reach the pre-announcement zeros, which is why Theorem~\ref{thm:D} needed an argument.
+
+\begin{proposition}[Sticky information over naive forecasts]\label{prop:G3}
+Let $E=\operatorname{diag}(d_n)$ with $d_n=1-(1-\theta)^{n+1}$. The model separates horizon by horizon, $\pi_n=-\sigma\kappa i_n/(\beta(d_n-\phis)(d_n-\phiu))$, unique whenever no $d_n$ equals $\phis$ or $\phiu$. If $\theta<\phis$, then $\pi_0<0$ for every rate path with $i_0>0$, the permanent peg included.
+\end{proposition}
+\begin{proof}
+$E$ is diagonal, so \eqref{eq:reduced} holds horizon by horizon. Since $d_n\to1$ and $1\notin\{\phis,\phiu\}$, both $E-\phis$ and $E-\phiu$ have bounded inverses when no $d_n$ equals a root. If $\theta<\phis$, then $d_0=\theta$ lies below both roots, so $(d_0-\phis)(d_0-\phiu)>0$ and $\pi_0<0$ when $i_0>0$.
+\end{proof}
+
+\begin{theorem}[Causal operators: exact impact]\label{thm:causal}
+Let $E$ be causal, possibly horizon-dependent, with $e_{00}\ne\phis,\phiu$. Then for every rate path
+\[
+\pi_0=-\frac{\sigma\kappa\, i_0}{\beta(e_{00}-\phis)(e_{00}-\phiu)} .
+\]
+So $\pi_0$ has the sign of $i_0$ if and only if $\phis<e_{00}<\phiu$, and every path with $i_0>0$ lowers inflation on impact if $e_{00}<\phis$.
+\end{theorem}
+\begin{proof}
+With $r=0$ the date-0 rows of \eqref{eq:model} involve only $x_0,\pi_0$: $(1-e_{00})x_0=-\sigma i_0+\sigma e_{00}\pi_0$ and $(1-\beta e_{00})\pi_0=\kappa x_0$. Eliminate $x_0$ and use $(1-\varphi)(1-\beta\varphi)-\sigma\kappa\varphi=\beta(\varphi-\phis)(\varphi-\phiu)$.
+\end{proof}
+
+\begin{proposition}[Constant-preserving time-invariant causal operators cannot be Keynesian]\label{prop:H2}
+Let $E=T(a)\in\T$ be causal, so $a(t)=\sum_{m\ge0}e_{-m}t^m$ is analytic in the disc with real coefficients and $a(1)=1$. If the peg is determinate, then $\phis<e_{00}<\phiu$ and the impact is Fisherian.
+\end{proposition}
+\begin{proof}
+Determinacy needs winding zero for $a-\phis$ and $a-\phiu$, which for an analytic symbol means no zeros in the disc. On $[0,1]$, $a$ is real and continuous with $a(0)=e_{00}$ and $a(1)=1$. If $e_{00}<\phis$, $a-\phis$ vanishes in $(0,1)$; if $e_{00}>\phiu$, so does $a-\phiu$.
+\end{proof}
+
+This explains why every Keynesian example among constant-preserving causal operators must be horizon-dependent: the announcement-date weight sits below $\phis$ while later weights move up into $(\phis,\phiu)$ so that the path stays bounded. We read finite reflection (\hyperlink{cite.gsw2019}{Garc{\'\i}a-Schmidt and Woodford}, \hyperlink{cite.gsw2019}{2019}) and level-$k$ thinking (\hyperlink{cite.farhiwerning2019}{Farhi and Werning}, \hyperlink{cite.farhiwerning2019}{2019}) as having this structure.
+
+\begin{proposition}[Mean-only constant-gain learning]\label{prop:H3}
+Households and firms forecast each series by a constant-gain average of its own past with gain $g\in(0,1)$. With lagged information, $e_{00}=0$ and for an AR(1) or one-period rate path there is no bounded peg equilibrium: the unique solution of the recursion is unbounded. With current information, $a(t)=g/(1-(1-g)t)$, $e_{00}=g$, and the peg is determinate if and only if $g>2\phis/(1+\phis)$, in which case the impact is Fisherian.
+\end{proposition}
+\begin{proof}
+Both operators are causal and in $\T$. With lagged information $a(0)=0<\phis$, so by the proof of Proposition~\ref{prop:H2} $a-\phis$ has a zero $t_0\in(0,1)$, and $a(t_0)-\phiu\ne0$. The system is lower triangular, so its solution is unique as a sequence, with generating function $-\sigma\kappa\,I(t)/(\beta(a(t)-\phis)(a(t)-\phiu))$, where $I$ is the generating function of the rate path. For $I(t)=\Delta/(1-\rho t)$ or $I=\Delta$ this function has a pole at $t_0$ inside the unit disc, so $\pi_n$ is unbounded. With current information the zero of $a-\phis$ is at $t=(1-g/\phis)/(1-g)$, which lies outside the closed disc iff $g>2\phis/(1+\phis)$; at equality it is on the circle at $t=-1$. The root of $a-\phiu$ is at $t=(1-g/\phiu)/(1-g)>1$. Then Theorem~\ref{thm:causal} gives the sign.
+\end{proof}
+
+\begin{theorem}[General operators: a one-period hike]\label{thm:H4}
+Suppose $E-\varphi$ and $E_{11}-\varphi$ are invertible for $\varphi\in\{\phis,\phiu\}$, and define the effective announcement weight $\eta(\varphi)=e_{00}-r^{\top}(E_{11}-\varphi)^{-1}c$. Then $((E-\varphi)^{-1}i)_0=(i_0-r^\top(E_{11}-\varphi)^{-1}i_+)/(\eta(\varphi)-\varphi)$, and for a one-period hike $i=\Delta\delta_0$,
+\[
+\frac{\pi_0}{\Delta}=c^*\Big[\frac1{\eta(\phis)-\phis}+\frac1{\phiu-\eta(\phiu)}\Big].
+\]
+\end{theorem}
+\begin{proof}
+The date-0 entry of each resolvent in \eqref{eq:pf} is given by the Schur complement of the $2\times2$ block operator.
+\end{proof}
+
+\section{Positive operators and the persistent hike}\label{sec:positive}
+
+\subsection{A sharp condition for every path}
+Assume $E$ is positive and $\phis,\phiu\notin\sigma(E)$, with spectral radius $r(E)<\phiu$ (automatic when row sums are at most one). Write $R(\varphi):=(\varphi-E)^{-1}$, so that $\pi=-(\sigma\kappa/\beta)R(\phis)R(\phiu)i$.
+
+\begin{lemma}[Positive resolvents]\label{lem:P0}
+For positive $E$ on $\ell^\infty$ and real $\varphi\notin\sigma(E)$, $R(\varphi)\ge0$ entrywise if and only if $\varphi>r(E)$.
+\end{lemma}
+\begin{proof}
+If $\varphi>r(E)$, $R(\varphi)=\sum_kE^k/\varphi^{k+1}\ge0$. Conversely, let $R\ge0$. If $\varphi\le0$, then $\varphi R=I+ER$ would have diagonal entries at least $1$ and be nonpositive entrywise, a contradiction; so $\varphi>0$. Iterating $\varphi R=I+ER$ gives $R\ge\sum_{k<n}E^k/\varphi^{k+1}$. Applying this to $\mathbf 1$ gives $\|E^k\|=\|E^k\mathbf 1\|_\infty\le\|R\|\varphi^{k+1}$, so $r(E)\le\varphi$, and equality is excluded because $r(E)\in\sigma(E)$ for positive operators (\hyperlink{cite.schaefer1974}{Schaefer}, \hyperlink{cite.schaefer1974}{1974}).
+\end{proof}
+
+\begin{theorem}[Sharp impact sign]\label{thm:P}
+Let $A_k:=(E^k\mathbf 1)_0$, the weight the $k$-fold iterated date-0 forecast puts on a permanent unit change. Then
+\[
+\pi_0\le0\text{ for every nonnegative rate path}\iff\sum_{k\ge0}A_k/\phis^k<\infty .
+\]
+When the series converges, $\pi_0\le-\sigma\kappa i_0$ for every nonnegative path. When it diverges, some nonnegative path with $i_0>0$ raises inflation on impact.
+\end{theorem}
+\begin{proof}
+($\Leftarrow$) Let $y:=\sum_ke_0^\top E^k/\phis^{k+1}$, a nonnegative $\ell^1$ row with $\|y\|_1=\sum_kA_k/\phis^{k+1}<\infty$. Telescoping gives $y(\phis-E)=e_0^\top$, since $e_0^\top E^n/\phis^n\to0$ in $\ell^1$. For $z\in\ell^\infty$ and $w=R(\phis)z$, $y\cdot z=y\cdot(\phis-E)w=e_0^\top w$ by Fubini, valid because the rows of $E$ are uniformly in $\ell^1$. So the date-0 entry of $R(\phis)$ acts as the positive row $y$. By Lemma~\ref{lem:P0}, $R(\phiu)\ge I/\phiu\ge0$, so $\pi_0=-(\sigma\kappa/\beta)\,y\cdot R(\phiu)i\le-(\sigma\kappa/\beta)(y_0/\phiu)i_0$ with $y_0\ge1/\phis$, and $\beta\phis\phiu=1$.
+($\Rightarrow$) Let $M=R(\phis)R(\phiu)$ and $f(z)=(Mz)_0$, assumed $\ge0$ for $z\ge0$. Since $M$ commutes with $E$, $\phis M=R(\phiu)+ME$, so iterating, $f(z)=\sum_{k<n}(R(\phiu)E^kz)_0/\phis^{k+1}+f(E^nz)/\phis^n\ge\phiu^{-1}\sum_{k<n}(E^kz)_0/\phis^{k+1}$. With $z=\mathbf 1$ the partial sums are bounded by $f(\mathbf 1)$. If the series diverges, some $z\ge0$ has $f(z)<0$, so $\pi_0>0$, and adding $\varepsilon\delta_0$ keeps this for small $\varepsilon$.
+\end{proof}
+
+\begin{corollary}\label{cor:P1}
+(i) $\pi_n\le0$ at every horizon for every nonnegative path if and only if $r(E)<\phis$. (ii) If the rows of $E$ converge in $\ell^1$ to those of a positive constant-preserving Toeplitz operator, then $r(E)\ge1>\phis$, so some nonnegative path raises inflation at some horizon.
+\end{corollary}
+\begin{proof}
+(i) If $r(E)<\phis$, then $R(\phis)\ge0$ and $R(\phiu)\ge0$ by Lemma~\ref{lem:P0}. Since $\pi=-(\sigma\kappa/\beta)R(\phis)R(\phiu)i$, this gives $\pi\le0$ for $i\ge0$. Conversely, if $M=R(\phis)R(\phiu)\ge0$, the iteration in the proof of Theorem~\ref{thm:P} gives, entrywise,
+\[
+M\ge\frac1{\phiu}\sum_{k<n}\frac{E^k}{\phis^{k+1}},\qquad\text{so}\qquad\|E^k\|=\|E^k\mathbf 1\|_\infty\le\phiu\,\phis^{k+1}\|M\|
+\]
+and $r(E)\le\phis$; equality is excluded because $r(E)\in\sigma(E)$ and $\phis\notin\sigma(E)$. (ii) Let $T(a)$ be the limit operator, with $a(1)=1$. If $y$ is bounded with $y_n\to1$, then $(T(a)y)_n=\sum_ke_ky_{n+k}\to1$ by dominated convergence, and $(Ey)_n-(T(a)y)_n\to0$ because the rows converge in $\ell^1$. By induction $(E^k\mathbf 1)_n\to1$ as $n\to\infty$ for every $k$, so $\|E^k\|\ge1$ and $r(E)\ge1$. Now apply (i).
+\end{proof}
+
+For causal positive operators $A_k=e_{00}^k$ and the condition is $e_{00}<\phis$ (Theorem~\ref{thm:causal}); for sticky information over naive forecasts it is $\theta<\phis$ (Proposition~\ref{prop:G3}); for cognitive discounting $E=mF$ it is $m<\phis$, which is also the determinacy condition. Theorem~\ref{thm:P} thus unifies these results under one condition: the conventional sign holds for every rate path exactly when higher-order beliefs about the new policy, formed at the announcement, fade faster than $\phis^k$.
+
+\subsection{The persistent hike}
+Policy cares about a persistent surprise $v_\rho=(\rho^n)$, not every path. Write $m_n:=-\pi_0(\delta_n)$ for the impact of a unit hike anticipated at date $n$.
+
+\begin{proposition}[Generating function]\label{prop:R0}
+Let the peg be determinate. Then $\sum_n|m_n|<\infty$ and $\pi_0(v_\rho)=-\sum_nm_n\rho^n$ for $\rho\in[0,1]$. By Hausdorff's theorem the completely monotone paths are the mixtures of the paths $v_\rho$, $\rho\in[0,1]$, so the hike is Keynesian for every $\rho\in[0,1]$ if and only if it is Keynesian for every nonzero completely monotone path, if and only if $\sum_nm_n\rho^n>0$ on $[0,1]$.
+\end{proposition}
+\begin{proof}
+$E$ acts on $\ell^\infty$ through a matrix with uniformly summable rows, so $\varphi-E$ is the adjoint of an operator on $\ell^1$. Its inverse is then also the adjoint of an operator on $\ell^1$ and is given by a matrix with summable rows. So row $0$ of $R(\phis)R(\phiu)$ is an $\ell^1$ sequence, $\pi_0(i)=-\sum_nm_ni_n$ for every bounded path $i$, and the first claim follows. By Hausdorff's theorem a path is completely monotone if and only if $i_n=\int_0^1\rho^n\,d\mu(\rho)$ for a positive measure $\mu$ on $[0,1]$. Then $\pi_0(i)=-\int_0^1\sum_nm_n\rho^n\,d\mu(\rho)$ by Fubini's theorem, and this is negative for every nonzero $\mu$ if and only if the continuous function $\sum_nm_n\rho^n$ is positive on $[0,1]$.
+\end{proof}
+
+\begin{theorem}[First-order operators]\label{thm:R}
+Let $(EX)_n=\alpha_nX_n+\gamma_nX_{n+1}$ with $\alpha_n,\gamma_n\ge0$, constant equal to $(\alpha,\gamma)$ from some horizon $L$ on, with a determinate tail $\alpha-\gamma>\phis$, $\alpha+\gamma\le1$, and no $\alpha_n\in\{\phis,\phiu\}$. Then $(R(\varphi)v_\rho)_0=g_0(\varphi)$, where
+\[
+g_n=\frac{1+\gamma_n\rho g_{n+1}}{\varphi-\alpha_n}\ (n<L),\qquad g_L=\frac1{\varphi-\alpha-\gamma\rho},
+\]
+and $\pi_0=-c^*[g_0(\phis)-g_0(\phiu)]$.
+\end{theorem}
+\begin{proof}
+$E$ is upper bidiagonal, so $(\varphi-E)u=v_\rho$ reads $(\varphi-\alpha_n)u_n-\gamma_nu_{n+1}=\rho^n$. On the tail the bounded solution is $\rho^n/(\varphi-\alpha-\gamma\rho)$, while homogeneous solutions grow like $((\varphi-\alpha)/\gamma)^n$, which is unbounded because $|\varphi-\alpha|>\gamma$ at $\phis$ and $\phiu$. Back-substitution with $u_n=\rho^ng_n$ gives the recursion.
+\end{proof}
+
+At $\rho=0$, $g_0=1/(\varphi-\alpha_0)$, so a one-period hike is Keynesian iff $\alpha_0<\phis$ or $\alpha_0>\phiu$, which for $\alpha_0\le1$ means $\alpha_0<\phis$; without horizon dependence the impact is Fisherian for every $\rho$. With horizon dependence persistence matters, and there is no threshold theorem in general.
+
+\begin{theorem}[Universality]\label{thm:U}
+Let $P(\rho)=\sum_{n<L}t_n\rho^n$ be a real polynomial with all coefficients nonzero and $\varepsilon>0$. There is a determinate positive first-order operator with $\alpha_n+\gamma_n\le1$, a constant-preserving tail and a scale $\lambda\ne0$ such that $\sup_{\rho\in[0,1]}|\pi_0(v_\rho)/\lambda-P(\rho)|<\varepsilon$.
+\end{theorem}
+\begin{proof}
+Let $s_n:=(R(\phis)\delta_n)_0=[\prod_{j<n}\gamma_j/(\phis-\alpha_j)]/(\phis-\alpha_n)$ and $u_n$ the same at $\phiu$. Fix $\Lambda>0$ and small $\delta,\delta'>0$. For $n<L$ set $\alpha_n=\phis-\varepsilon_n$ with $\varepsilon_0=1/(\Lambda t_0)$, $\varepsilon_n=\delta t_{n-1}/t_n$, and $\gamma_n=\delta$ for $n<L-1$, $\gamma_{L-1}=\delta'$; for $n\ge L$ set $\alpha=1-w$, $\gamma=w$ with $w<(1-\phis)/2$. Then $s_n=\Lambda t_n$ for $n<L$ by telescoping. Each $u_n$ is $O(1)$ uniformly since $\phiu-\alpha_j\ge\phiu-1$. For $n\ge L$, $s_L=O(\Lambda\delta')$ and later terms decay geometrically with ratio $w/|\phis-1+w|<1$. By Proposition~\ref{prop:R0}, $\pi_0(v_\rho)=-c^*\sum_n(s_n-u_n)\rho^n=\lambda[P(\rho)+O(1/\Lambda)+O(\delta')]$ with $\lambda=-c^*\Lambda$. Take $\delta'=\Lambda^{-2}$ and $\Lambda\to\infty$; the constraints hold for small $\delta$ and large $\Lambda$, and no $\alpha_n$ equals $\phis$ or $\phiu$, so the operator is determinate.
+\end{proof}
+
+\begin{corollary}\label{cor:U1}
+For any $0<r_1<\dots<r_K<1$ there is a determinate positive operator whose persistent-hike impact has exactly $K$ sign changes on $[0,1]$, one arbitrarily close to each $r_k$. By Weierstrass's theorem the functions $\rho\mapsto\pi_0(v_\rho)$ are dense, up to scale, in $C[0,1]$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:U} to $P(\rho)=\prod_k(\rho-r_k)$, whose coefficients are nonzero because the $r_k$ are positive. In the proof of that theorem the difference $\pi_0(v_\rho)/\lambda-P(\rho)$ is a power series whose $n$th coefficient is at most a constant times $(1/\Lambda+\delta')r^n$ for some $r<1$, so its derivative on $[0,1]$ is small as well. Hence for large $\Lambda$ the impact has one simple zero near each $r_k$ and no other zero on $[0,1]$. For the density statement, polynomials with all coefficients nonzero are dense in $C[0,1]$.
+\end{proof}
+
+So within the positive class no persistent-hike inequality coarser than Proposition~\ref{prop:R0} can be sharp. The construction is knife-edge: it puts announcement weights within $O(1/\Lambda)$ of $\phis$. Away from the knife edge oscillation is bounded.
+
+\begin{theorem}[Bounded oscillation]\label{thm:boundedosc}
+Let $E$ be first-order with $\alpha_n\le1$, $|\alpha_n-\phis|\ge d$ and $0\le\gamma_n\le\bar\gamma$ for all $n$, where $k_0:=\bar\gamma/\min(d,\phiu-1)<1$. Then the peg is determinate, and the number of sign changes of $\rho\mapsto\pi_0(v_\rho)$ on $[0,1]$ is at most
+\[
+C(d,\bar\gamma):=\inf_{1<R<1/k_0}\frac{\log\Big[\Big(\frac{1/d}{1-\bar\gamma R/d}+\frac{1/(\phiu-1)}{1-\bar\gamma R/(\phiu-1)}\Big)\,\frac{\max(1,\sigma\kappa)}{\beta(\phiu-\phis)}\Big]}{\log R}.
+\]
+\end{theorem}
+\begin{proof}
+Write $\varphi-E=\Delta_\varphi(I-\Delta_\varphi^{-1}\Gamma)$ with $\Delta_\varphi=\operatorname{diag}(\varphi-\alpha_n)$ and $\Gamma$ the part of $E$ above the diagonal. Since $\alpha_n\le1$, $\phiu-\alpha_n\ge\phiu-1$, so $\|\Delta_\varphi^{-1}\Gamma\|_\infty\le k_0<1$ for both roots, which gives determinacy. By Proposition~\ref{prop:R0}, $\pi_0(v_\rho)\propto f(\rho)=\sum_n(s_n-u_n)\rho^n$ with $|s_n|\le(\bar\gamma/d)^n/d$ and $|u_n|\le(\bar\gamma/(\phiu-1))^n/(\phiu-1)$. So $f$ is analytic on $|z|<1/k_0$, with maximum modulus on $|z|=R$ at most the sum in the round brackets. At the origin $|f(0)|=(\phiu-\phis)/(|\phis-\alpha_0|(\phiu-\alpha_0))\ge\beta(\phiu-\phis)/\max(1,\sigma\kappa)$, because for $\alpha_0\in[0,1]$ the product $|\phis-\alpha_0|(\phiu-\alpha_0)$ is at most $\max(\phis\phiu,(1-\phis)(\phiu-1))=\max(1,\sigma\kappa)/\beta$. Jensen's formula bounds the number of zeros in the closed unit disc by $\log(M(R)/|f(0)|)/\log R$, and sign changes on $(0,1)$ are among them.
+\end{proof}
+
+\section{Sticky information over a hybrid forecast}\label{sec:sticky}
+
+Throughout this section $E$ is the sticky-information operator over a hybrid base: $\alpha_n=d_nA$, $\gamma_n=d_nw$, $d_n=1-q^{n+1}$, $A=1-w$, $q=1-\theta$, $D:=A-\phis$, with $\theta\in(0,1]$ and $0<w<\WMAX=(1-\phis)/2$. Note that $w<\WMAX$ is equivalent to $D>w$. The weights $\alpha_n$ increase to $A>\phis$. Let
+\[
+\Ns:=\#\{n:\alpha_n<\phis\},
+\]
+the number of horizons whose attentive weight is below $\phis$. We exclude the knife edges $\alpha_n=\phis$, a set of measure zero, and call the remaining $(\theta,w)$ \emph{admissible}. The Keynesian indicator is
+\[
+F(\rho):=(R(\phis)v_\rho)_0-(R(\phiu)v_\rho)_0,\qquad \pi_0(v_\rho)=-c^*F(\rho),
+\]
+so the impact response to a peg rise of persistence $\rho$ is contractionary iff $F(\rho)>0$. The matrix of $\varphi-E$ is upper bidiagonal and invertible (Lemma~\ref{lem:stickydet} below), so $(R(\varphi)v_0)_0=1/(\varphi-\alpha_0)$ and $F(0)=1/(\phis-\alpha_0)-1/(\phiu-\alpha_0)$, which is positive iff $\Ns\ge1$.
+
+\paragraph{Standing assumption and scope.} From Lemma~\ref{lem:F1} on we assume $\phis^2(1-\phis)<4(1+\phis)(\phiu-1)(\phiu-\phis)$, so that the function $\mathcal{R}$ defined below satisfies $\mathcal{R}\ge\mathcal{R}_{\min}>0$. Theorem~\ref{thm:S6}, Propositions~\ref{prop:corner} and~\ref{prop:cap}, Theorem~\ref{thm:S7}, Corollary~\ref{cor:T3} and Proposition~\ref{prop:cs} are proved for $\beta=0.99$, $\sigma=1$, $\kappa=0.1$ only; we call these values the calibration. For other values of $(\beta,\sigma,\kappa)$ single crossing is proved for $\Ns\le1$ (Corollary~\ref{cor:S1}) and, under the assumption, on the region of Theorem~\ref{thm:Hregion}.
+
+\paragraph{Notation.} Several letters have a local meaning in this section and the next. The superscripts $s$ and $u$ refer to the roots $\phis$ and $\phiu$. The letter $a$ is the ratio $q^{N+1}A/D$ and $a_N(\rho)$ a partial sum, not symbols; $c$ is the parameter of the shifted operator in the proofs of Theorem~\ref{thm:S} and Lemma~\ref{lem:series}; $u$ is a solution sequence in the proofs of Lemma~\ref{lem:stickydet} and Theorem~\ref{thm:S} and the number $-\ln q$ from Lemma~\ref{lem:B} on; $G$ is the constant $1/(\phiu-1)$ of Lemma~\ref{lem:F1}, while $G(\theta,w)$, written with its arguments, is the function of Theorem~\ref{thm:Hregion}; $T_j$ are the numbers of Proposition~\ref{prop:identity}, not operators; $D$ is the number $A-\phis$, not the diagonal operator of Section~\ref{sec:model}; $\delta_n$ is the difference $c^s_n-c^u_n$, while $\delta_0$ in earlier sections is the unit sequence; and $L$ in Theorem~\ref{thm:S6} is the number $-\ln(1-\phis)$, not the horizon of Theorem~\ref{thm:R}.
+
+\begin{lemma}[Determinacy]\label{lem:stickydet}
+For admissible $(\theta,w)$ and $\varphi\in\{\phis,\phiu\}$, $\varphi-E$ is invertible on $\ell^\infty$, and so is $\varphi-E^{(n)}$ for the operator $E^{(n)}$ shifted to start at horizon $n$.
+\end{lemma}
+\begin{proof}
+$(\varphi-E)u=b$ reads $(\varphi-\alpha_n)u_n-\gamma_nu_{n+1}=b_n$. Forward substitution gives the candidate $u_n=\sum_{k\ge n}b_k\prod_{j=n}^{k-1}\gamma_j/\prod_{j=n}^k(\varphi-\alpha_j)$. Since $\gamma_j\to w$, $|\phis-\alpha_j|\to D>w$ and $\phiu-\alpha_j\ge\phiu-A>w$, the ratios $\gamma_j/|\varphi-\alpha_{j+1}|$ are eventually below some $r<1$, so the series converges uniformly and defines a bounded inverse. A nonzero homogeneous solution satisfies $|u_{n+1}|=|\varphi-\alpha_n||u_n|/\gamma_n$, which grows geometrically, so it is unbounded.
+\end{proof}
+
+\subsection{A closed form}
+
+\begin{theorem}[Closed form]\label{thm:S}
+For admissible $(\theta,w)$ and $\varphi\notin\{\alpha_m\}$,
+\[
+(R(\varphi)v_\rho)_0=-\sum_{k\ge0}\frac{q^kP_k(\varphi)}{A-\varphi+q^kw\rho},\qquad P_k(\varphi):=\prod_{m\ge k}\frac{d_m(A-\varphi)}{\alpha_m-\varphi}.
+\]
+\end{theorem}
+\begin{proof}
+Write $v_x=(x^n)_n$. Since $(Ev_x)_n=d_n(A+wx)x^n$ and $d_nx^n=x^n-q(qx)^n$, we have $Ev_x=(A+wx)(v_x-qv_{qx})$, and more generally $E^{(c)}v_x=(A+wx)(v_x-cv_{qx})$ for the operator with $d_m=1-cq^m$. Seek $u=\sum_jc_jv_{q^j\rho}$ with $(\varphi-E^{(c)})u=v_\rho$. Matching coefficients of $v_{q^j\rho}$ gives $c_0=1/(\varphi-A-w\rho)$ and $c_j=c_{j-1}\,c(A+wq^{j-1}\rho)/(A-\varphi+wq^j\rho)$. For $|cA|<|A-\varphi|$ the series converges in $\ell^\infty$, and by Lemma~\ref{lem:stickydet} it is the unique bounded solution, so $u_0=\sum_jc_j$. With $b=w\rho$ and $z=cA/(A-\varphi)$,
+\[
+u_0=\frac1{\varphi-A-b}\ {}_2\phi_1\Big(-\frac bA,\,q;\,\frac{qb}{\varphi-A};\,q,\,z\Big).
+\]
+Heine's first transformation (\hyperlink{cite.gasperrahman2004}{Gasper and Rahman}, \hyperlink{cite.gasperrahman2004}{2004}, eq.~(1.4.1)),
+\[
+{}_2\phi_1(a,q;\gamma;q,z)=\frac{(q;q)_\infty(az;q)_\infty}{(\gamma;q)_\infty(z;q)_\infty}\,{}_2\phi_1(\gamma/q,z;az;q,q),
+\]
+turns this into a series in argument $q$, which converges for every $z$ away from the poles. Both sides are meromorphic in $c$; the left side also satisfies the recursion $u_0(c)=(1+(1-c)w\rho\,u_0(cq))/(\varphi-(1-c)A)$, which continues it to $c=q$ because no $\alpha_m$ equals $\varphi$. So the transformed series gives $u_0$ at $c=q$. Writing $1-q^{m+1}=d_m$ and $1-zq^m=(\alpha_m-\varphi)/(A-\varphi)$ in the $q$-Pochhammer symbols gives the displayed formula. As a check, it agrees with the recursion of Theorem~\ref{thm:R} to the truncation error ($8\times10^{-7}$) on a grid of parameters.
+\end{proof}
+
+\begin{corollary}[At most $\Ns$ crossings; single crossing for $\Ns\le1$]\label{cor:S1}
+$F(\rho)=\sum_kb_k^s/(1+t_k^s\rho)+\sum_kb^u_k/(1+t^u_k\rho)$ with $t^s_k=q^kw/D>0$, $t^u_k=q^kw/(A-\phiu)\in(-1,0)$, $b^s_k=-q^kP_k(\phis)/D$ and $b^u_k=q^kP_k(\phiu)/(A-\phiu)<0$. Hence $F$ has at most $\Ns$ zeros on $(0,1]$. In particular:
+\begin{itemize}[leftmargin=*]
+\item if $\Ns=0$, $F<0$ on $[0,1]$: the hike is Fisherian at every persistence;
+\item if $\Ns=1$, $F(0)>0$, $F$ has at most one zero on $(0,1]$, and any zero is a transversal down-crossing: either $F>0$ on $[0,1]$, or the hike is Keynesian on $[0,\rho^*)$ and Fisherian on $(\rho^*,1]$ for one $\rho^*\in(0,1]$.
+\end{itemize}
+\end{corollary}
+\begin{proof}
+The signs: $P_k(\phiu)>0$ because every factor is a ratio of two negative numbers; $P_k(\phis)$ has sign $(-1)^{\max(\Ns-k,0)}$. Ordered by increasing $t$, the coefficient sequence is: all $b^u$ (negative), then $b^s_k$ for $k\ge\Ns$ (negative), then $b^s_{\Ns-1},\dots,b^s_0$, which alternate starting with a positive sign. So it has exactly $\Ns$ sign changes. The kernel $1/(1+t\rho)=\rho^{-1}\cdot1/(\rho^{-1}+t)$ is a Cauchy kernel in $(\rho^{-1},t)$ times a positive function, so it is strictly sign-regular for $\rho\in(0,1]$, $t>-1$ (the map $\rho\mapsto\rho^{-1}$ reverses the order). By the variation-diminishing property (\hyperlink{cite.karlin1968}{Karlin}, \hyperlink{cite.karlin1968}{1968}, Ch.~5) the number of zeros of $F$ on $(0,1]$ is at most $\Ns$. For $\Ns=0$, also $F(0)<0$. For $\Ns=1$ the only positive coefficient is $b^s_0$, and its node $t^s_0$ is the largest. The function
+\[
+(1+t^s_0\rho)F(\rho)=b^s_0+\sum b_k\,\frac{1+t^s_0\rho}{1+t_k\rho},
+\]
+where the sum runs over all other terms, has a negative derivative on $[0,1]$, because every $b_k$ in the sum is negative and each ratio has derivative $(t^s_0-t_k)/(1+t_k\rho)^2>0$. So $F$ has at most one zero, and $F'<0$ at a zero.
+\end{proof}
+
+\subsection{Factorization at the first attentive horizon}
+
+Let $\Ns\ge1$ and write, for $n\ge0$, $c^s_n:=\prod_{j<n}\gamma_j/\prod_{j\le n}(\phis-\alpha_j)$ and $c^u_n$ the same at $\phiu$. The first-order recursion is affine with positive coefficients below $\Ns$, which gives the following factorization.
+
+\begin{lemma}[A positive series]\label{lem:series}
+For $N=\Ns$ let $h_N:=-(R(\phis)v_\rho)_N$ be computed for the operator shifted to horizon $N$, and put $x_i:=wq^i\rho$, $a:=q^{N+1}A/D<1$ and
+\[
+B_j:=\prod_{i<j}\frac{1+x_i/A}{1+x_i/D}\cdot\frac1{D+x_j}.
+\]
+Then $h_N=\sum_{j\ge0}a^jB_j>0$, each $B_j$ is decreasing in $\rho$, and $h_N(0)=1/\mathrm{gap}$ with $\mathrm{gap}:=\alpha_N-\phis=D-q^{N+1}A$.
+\end{lemma}
+\begin{proof}
+Apply the expansion in the proof of Theorem~\ref{thm:S} to the shifted operator, $c=q^{N+1}$, at $\varphi=\phis$. Then $c_j=-a^jB_j$, and the series converges because $cA<D$, which is $\alpha_N>\phis$. Each factor $(1+x/A)/(1+x/D)$ and $1/(D+x)$ decreases in $x$. At $\rho=0$, $h_N=\sum a^j/D=1/(D(1-a))$.
+\end{proof}
+
+\begin{theorem}[Factorization]\label{thm:factor}
+Let $\Ns=N\ge1$, $K_N:=\prod_{m<N}\gamma_m/(\phis-\alpha_m)>0$, $a_N(\rho):=\sum_{n<N}c^s_n\rho^n$ and $\mathcal{R}:=a_N-(R(\phiu)v_\rho)_0$. Then
+\[
+F=\mathcal{R}-K_N\rho^Nh_N .
+\]
+At any zero of $F$, $\rho F'=\mathcal{R}\,[\e(\mathcal{R})-\e(K_N\rho^Nh_N)]$, where $\e(f):=\rho f'/f$, and $\e(K_N\rho^Nh_N)=N-1+P_N$ with
+\[
+P_N:=\e(\rho h_N)=1+\e(h_N).
+\]
+\end{theorem}
+\begin{proof}
+Below $N$ the recursion $g_n=(1+\gamma_n\rho g_{n+1})/(\phis-\alpha_n)$ has positive coefficients, so $(R(\phis)v_\rho)_0=a_N(\rho)+K_N\rho^N(R(\phis)v_\rho)_N$. At a zero $\mathcal{R}=K_N\rho^Nh_N$, so $\rho F'=\rho \mathcal{R}'-\rho(K_N\rho^Nh_N)'=\mathcal{R}\e(\mathcal{R})-K_N\rho^Nh_N\e(K_N\rho^Nh_N)$.
+\end{proof}
+
+\begin{lemma}[$\mathcal{R}$ is positive]\label{lem:F1}
+With $G:=1/(\phiu-A-w)=1/(\phiu-1)$,
+\[
+\mathcal{R}(\rho)\ge \mathcal{R}_{\min}:=\frac{\phiu-\phis-(\phis-\alpha_0)\gamma_0G}{(\phis-\alpha_0)(\phiu-\alpha_0)}\qquad(\rho\in[0,1]),
+\]
+and $\mathcal{R}_{\min}>0$ for every admissible $(\theta,w)$ whenever $\phis^2(1-\phis)<4(1+\phis)(\phiu-1)(\phiu-\phis)$, which holds at the calibration ($0.055<0.645$ after dividing by $4(1+\phis)(\phiu-1)$).
+\end{lemma}
+\begin{proof}
+All terms of $a_N$ are nonnegative, so $a_N\ge1/(\phis-\alpha_0)$. Let $g^u_m:=(R(\phiu)v_\rho)_m$ for the shifted operators, which are nonnegative. If $g^u_{m+1}\le G$ then $g^u_m\le(1+wG)/(\phiu-A)=G$; truncation and a limit give $g^u_m\le G$ for all $m$, hence $g^u_0\le(1+\gamma_0G)/(\phiu-\alpha_0)$. For positivity, $\alpha_0=\theta A$, $\gamma_0=\theta w$ and $(\phis-\theta A)\theta\le\phis^2/(4A)$, so the subtracted term is at most $\phis^2wG/(4A)$, and $w/A<\WMAX/(1-\WMAX)=(1-\phis)/(1+\phis)$.
+\end{proof}
+
+\begin{lemma}[Elasticity of $\mathcal{R}$]\label{lem:F2}
+Write $\delta_n:=c^s_n-c^u_n>0$ for $n<N$ and let $\bar m(\rho)$ be the mean of $n$ under the weights $\delta_n\rho^n$, $n<N$. Then for $\rho\in(0,1]$, where $\mathcal{R}>0$ by Lemma~\ref{lem:F1}, $\e(\mathcal{R})\le\bar m(\rho)$, and $\bar m$ is nondecreasing in $\rho$ with $\bar m<N-1$ for $N\ge2$; for $N=1$, $\e(\mathcal{R})<0$.
+\end{lemma}
+\begin{proof}
+$\mathcal{R}=\sum_{n<N}\delta_n\rho^n-\sum_{n\ge N}c^u_n\rho^n$, and $\delta_n>0$ because $0<\phis-\alpha_j<\phiu-\alpha_j$ for $j<N$. Every subtracted term has index $n\ge N$, so $\rho \mathcal{R}'\le\sum_{n<N}n\delta_n\rho^n-N(\sum_{n<N}\delta_n\rho^n-\mathcal{R})$. Dividing by $\mathcal{R}\le\sum_{n<N}\delta_n\rho^n$ gives $\e(\mathcal{R})\le N-(N-\bar m)\sum_{n<N}\delta_n\rho^n/\mathcal{R}\le\bar m$. The derivative of $\bar m$ in $\ln\rho$ is the variance of $n$ under those weights.
+\end{proof}
+
+\begin{lemma}[Monotone ratio]\label{lem:M}
+Let $\Ns=N\ge2$. If $N-1+P_N(\rho)>\bar m(\rho)$ for every $\rho\in(0,1]$, then $\mathcal{R}/(K_N\rho^Nh_N)$ is strictly decreasing on $(0,1]$, so $F$ has at most one zero there and any zero is a transversal down-crossing. If $\ell(\rho)\le P_N(\rho)$ with $\ell$ nonincreasing, it suffices that
+\begin{equation}\tag{L1}\label{eq:L1}
+N-1+\ell(1)>\bar m(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:F1} and~\ref{lem:F2}, $\e(\mathcal{R})\le\bar m<N-1+P_N=\e(K_N\rho^Nh_N)$, so the log of the ratio has negative derivative. For \eqref{eq:L1} use that $\ell$ is nonincreasing and $\bar m$ nondecreasing.
+\end{proof}
+
+\begin{remark}
+An earlier route to single crossing, a downward induction on the elasticities of the Fisherian tail, works for any first-order operator whose tail satisfies an elasticity inequality, and in particular whenever the tail is stationary. In the sticky family that inequality fails in a band at high forward weight $w$, although single crossing still holds there, which is why we use the factorization.
+\end{remark}
+
+\subsection{An exact identity for the elasticity of the Fisherian resolvent}
+
+\begin{proposition}[Exact identity]\label{prop:identity}
+Let $p_j:=a^jB_j/h_N$, a probability distribution on $j\ge0$, $f(x):=\phis x/((A+x)(D+x))$ and $S_j:=\sum_{i<j}f(x_i)$. Then
+\[
+P_N=\sum_{j\ge0}p_jT_j,\qquad T_j:=\frac D{D+x_j}-S_j .
+\]
+Moreover: (i) $f$ is increasing on $[0,\sqrt{AD}]$, and $w<\sqrt{AD}$ for admissible $w$; (ii) $p_{j+1}/p_j=s_j:=q^{N+1}(A+x_j)/(D+qx_j)$, a M\"obius function of $x_j$, so $\sup_js_j=s_b:=\max(s_0,a)$, which is nondecreasing in $\rho$; (iii)
+\[
+T_{j+1}-T_j=\frac{x_j}{D+x_j}\Big[\frac{D\theta}{D+qx_j}-\frac{\phis}{A+x_j}\Big],
+\]
+so $T_j$ is decreasing in $j$ whenever $D\theta(A+x)\le\phis(D+qx)$ for $x\in\{0,w\}$; call this condition (Dec).
+\end{proposition}
+\begin{proof}
+Since $\e(x_i)=1$ and $x/(A+x)-x/(D+x)=-f(x)$ (because $A-D=\phis$), term-by-term differentiation gives $1+\e(B_j)=T_j$. As $a$ does not depend on $\rho$, $\e(h_N)=\sum_jp_j\e(B_j)$. For (i), $f'$ has the sign of $AD-x^2$, and $w<\sqrt{AD}$ because $D>w$ and $A>w$. For (ii) compute $aB_{j+1}/B_j$. For (iii) use $x_{j+1}=qx_j$; condition (Dec) is linear in $x$, so it holds on $[0,w]$ if it holds at the endpoints.
+\end{proof}
+
+The identity replaces a recursion that becomes neutrally stable as $w\to\WMAX$: the deep-level multiplier of the recursion for $\e(\rho h_n)$ tends to $w\rho/D$, and $w/D\to1$ exactly at the boundary of admissibility.
+
+\begin{lemma}[Lower bounds on $P_N$]\label{lem:B}
+Let $u:=-\ln q$, $I(x):=\ln[A(D+x)/(D(A+x))]$ and $S_\infty:=\sum_{i\ge0}f(x_i)$. Each of the following lower bounds is nonincreasing in $\rho$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item (Uniform.) $P_N(\rho)\ge D/(D+w\rho)-f(w\rho)-I(w\rho)/u$.
+\item (Geometric comparison.) If $s_b<1$ at $\rho=1$, then for any $K\ge0$, $P_N(\rho)\ge \frac D{D+w\rho}-\sum_{i<K}f(x_i)s_b^{i+1}-\frac{\phis w\rho}{AD}\frac{q^Ks_b^{K+1}}{1-qs_b}$.
+\item (Upper knife edge.) Under (Dec), $P_N(\rho)\ge1-S_\infty(\rho)$.
+\item (Geometric weights.) Under (Dec), for any $s$ with $s_b(1)\le s<1$, where $s_b(1)$ is the value of $s_b$ at $\rho=1$, $P_N(\rho)\ge\sum_{j\ge0}(1-s)s^jT_j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) We have $T_j\ge D/(D+x_0)-S_\infty$, and since $t\mapsto f(w\rho q^t)$ is decreasing, $\sum_{i\ge1}f(x_i)\le\int_0^\infty f(w\rho q^t)dt=u^{-1}\int_0^{w\rho}f(x)/x\,dx=I(w\rho)/u$, because $f(x)/x=1/(D+x)-1/(A+x)$.
+(ii) $P_N\ge D/(D+x_0)-\E_p[S_J]$ and $\E_p[S_J]=\sum_if(x_i)\Pr_p(J>i)$ with $\Pr_p(J>i)\le s_b^{i+1}$; the tail uses $f(x)\le\phis x/(AD)$.
+(iii) Under (Dec), $T_j$ decreases to $1-S_\infty$, so $\sum p_jT_j\ge1-S_\infty$.
+(iv) $p_{j+1}/p_j\le s_b(\rho)\le s_b(1)\le s$, so $p$ is dominated by $\mathrm{Geometric}(s)$ in likelihood ratio, hence stochastically, and $T_j$ is decreasing.
+Monotonicity in $\rho$ follows from (i)--(ii) of Proposition~\ref{prop:identity}.
+\end{proof}
+
+Bound (iii) is exact in the limit $\mathrm{gap}\downarrow0$, where $a\uparrow1$ and the weights drift to deep $j$; this is the edge where bounds (i) and (ii) fail. Bound (iv) dominates (ii) and (iii).
+
+\subsection{A closed-form region}
+
+Define, for $w\in(0,\WMAX]$ and $\theta\in(0,1)$,
+\[
+G(\theta,w):=\frac{w\phis}{1-\phis}+\frac{\ln\big[(1-w)(1-\phis)/(1-w-\phis)\big]}{-\ln(1-\theta)} .
+\]
+
+\begin{theorem}[A region proved by hand]\label{thm:Hregion}
+If $\theta\le\phis$ and $G(\theta,w)\le1$, then for every $\Ns\ge1$, $\e(\rho h_{\Ns})\ge0$ on $(0,1]$, and $F$ has at most one zero on $(0,1]$, transversal and downward. The condition $G(\theta,w)\le1$ is equivalent to $\theta\ge\theta_H(w)$ with
+\[
+\theta_H(w):=1-\exp\Big\{-\ln\frac{(1-w)(1-\phis)}{1-w-\phis}\Big/\Big(1-\frac{w\phis}{1-\phis}\Big)\Big\}.
+\]
+\end{theorem}
+\begin{proof}
+(Dec) at $x=0$ is $\theta A\le\phis$; at $x=w$, using $A+w=1$, it is $D(\theta-\phis)\le\phis qw$. Both hold if $\theta\le\phis$. By Lemma~\ref{lem:B}(iii), $P_{\Ns}(\rho)\ge1-S_\infty(1)$. Since $f$ is increasing on $[0,w]$, a sum-versus-integral comparison gives $S_\infty(1)\le f(w)+I(w)/u$, and with $A+w=1$, $D+w=1-\phis$ this equals $G(\theta,w)$. So $P_{\Ns}\ge1-G\ge0>\bar m-(\Ns-1)$ for $\Ns\ge2$, and Lemma~\ref{lem:M} applies; $\Ns=1$ is Corollary~\ref{cor:S1}.
+\end{proof}
+
+$G$ increases in $w$ and decreases in $\theta$, so the region lies above one increasing curve. At the calibration it covers $61.2\%$ of the area of the parameter window $[0.03,0.61]\times[0,\WMAX]$, and for $0.5802\le\theta\le\phis$ it covers every $w$ (Table~\ref{tab:thetaH}; program \texttt{areas.py}).
+
+\subsection{The knife edges}
+
+Write $\mathrm{low}:=\phis-\alpha_{N-1}>0$ and $\mathrm{gap}:=\alpha_N-\phis>0$ inside the cell $\Ns=N$, so $\mathrm{low}+\mathrm{gap}=\theta q^NA$. Let $r(x):=D(A+x)/(A(D+x))<1$, $\Pi_j:=\prod_{i<j}r(x_i)$, $\Pi:=\Pi_\infty$, and $K_{N-1}:=\prod_{m<N-1}\gamma_m/(\phis-\alpha_m)$.
+
+\begin{lemma}[Excluding zeros]\label{lem:LXE}
+Let $\Ns=N\ge1$. $F>0$ on $(0,1]$ (no zero) if any of the following holds:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item (Upper localization, T1.) $\mathrm{gap}\cdot \mathcal{R}_{\min}>K_N$.
+\item (Lower exclusion, T3; $N\ge2$.) $\mathrm{low}\cdot \mathcal{R}_{\min}>K_{N-1}\,(\gamma_{N-1}/\mathrm{gap}-1)^+$.
+\item (Lower edge, T4; $N\ge2$.) $\mathrm{low}\cdot w\phis/(AD\theta\,\mathrm{gap})<\Pi(1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By Lemma~\ref{lem:series}, $h_N\le h_N(0)=1/\mathrm{gap}$, so $F\ge \mathcal{R}_{\min}-K_N/\mathrm{gap}>0$.
+For (ii) and (iii), split at $N-1$ instead: $F=\mathcal{R}^-+K_{N-1}\rho^{N-1}\nu'/\mathrm{low}$ with $\nu':=1-\gamma_{N-1}\rho h_N$ and $\mathcal{R}^-\ge \mathcal{R}_{\min}$ (Lemma~\ref{lem:F1}, which does not depend on the split level). (ii) $\nu'\ge1-\gamma_{N-1}/\mathrm{gap}$. (iii) Since $\rho wq^j=x_j$, we have $\rho wB_j=q^{-j}x_j\Pi_j/(D+x_j)$, and $x\Pi_j/(D+x)=(A/\phis)\Pi_j(1-r(x))$. With $\lambda:=q^NA/D=1+\mathrm{low}/D$, this gives the exact expression
+\[
+\gamma_{N-1}\rho h_N=\Big(1-\frac{\mathrm{low}}{\phis}\Big)\sum_{j\ge0}\lambda^j(\Pi_j-\Pi_{j+1}).
+\]
+Writing $\lambda^j=1+(\lambda^j-1)$ and using $\Pi_j-\Pi_{j+1}\le\phis x_j/(AD)$,
+\[
+\nu'\ge\Pi(\rho)-\frac{\phis w\rho}{AD}\sum_j(\lambda^j-1)q^j=\Pi(\rho)-\frac{\phis w\rho\,q\,\mathrm{low}}{AD\theta\,\mathrm{gap}}\ge\Pi(1)-\frac{\mathrm{low}\,w\phis}{AD\theta\,\mathrm{gap}},
+\]
+using $1-\lambda q=\mathrm{gap}/D$ and that $\Pi$ decreases in $\rho$. So $\nu'>0$ and $F>0$.
+\end{proof}
+
+Test T4 does not degenerate as $\mathrm{low}\to0$ and test (iii) of Lemma~\ref{lem:B} does not involve $\mathrm{gap}$; this pairing is why the subdivision in Section~\ref{sec:cap} terminates near every knife edge. On the lower edge itself the margin has a closed form.
+
+\begin{theorem}[The exact margin on a lower knife edge]\label{thm:E2}
+Fix $N\ge1$ and $(\theta,w)$ on the lower knife edge of the cell $\Ns=N$, i.e.\ $\alpha_{N-1}=\phis$, equivalently $Aq^N=D$. Then for every $\rho\in(0,1]$,
+\[
+\rho h_N(\rho)=\frac{1-\Pi(\rho)}{w(1-q^N)},\qquad P_N(\rho)=\frac{\Pi(\rho)S_\infty(\rho)}{1-\Pi(\rho)}>0 .
+\]
+\end{theorem}
+\begin{proof}
+On the edge $a=q$, so $h_N=\sum_jq^jB_j$ and
+\[
+\rho h_N=\frac1w\sum_j\frac{x_j\Pi_j}{D+x_j}=\frac A{w\phis}\sum_j(\Pi_j-\Pi_{j+1})=\frac A{w\phis}(1-\Pi),
+\]
+and $A/\phis=1/(1-q^N)$ on the edge. Then $\e(1-\Pi)=-\Pi\e(\Pi)/(1-\Pi)$ and $\e(\Pi)=\sum_i[x_i/(A+x_i)-x_i/(D+x_i)]=-S_\infty$.
+\end{proof}
+
+\begin{corollary}\label{cor:E2}
+(a) As $\mathrm{low}\downarrow0$ inside the cell $\Ns=N\ge2$, $\bar m(1)\to N-1$ and the margin $N-1+P_N(1)-\bar m(1)$ of \eqref{eq:L1} tends to $M_{\rm edge}:=\Pi(1)S_\infty(1)/(1-\Pi(1))>0$. Hence every lower knife edge has a strictly positive margin.
+(b) With $J(w):=\mathrm{Li}_2(-w/A)-\mathrm{Li}_2(-w/D)$,
+\[
+\frac{I(w)}u\,e^{-J(w)/u-I(w)}\le M_{\rm edge}\le\Big(\frac{I(w)}u+f(w)\Big)\frac{e^{-J(w)/u}}{1-\Pi(1)},
+\]
+so, for fixed $w$, $\theta\ln M_{\rm edge}\to-J(w)$ along the lower edges of the cells $N\to\infty$, on which $\theta\to0$.
+\end{corollary}
+\begin{proof}
+(a) For $n<N-1$ the factors $\phis-\alpha_j$, $j\le n$, satisfy $\phis-\alpha_j\ge\phis-\alpha_{N-2}=\mathrm{low}+\alpha_{N-1}-\alpha_{N-2}=\mathrm{low}+\theta Aq^{N-1}$, which stays bounded away from $0$, so $\delta_n$ stays bounded; every $c^u_n$ is bounded because $\phiu-\alpha_j\ge\phiu-A>0$. But $c^s_{N-1}=\big(\prod_{j<N-1}\gamma_j/(\phis-\alpha_j)\big)/\mathrm{low}$, whose numerator tends to a positive limit, so $\delta_{N-1}\to\infty$. The weights $\delta_n/\sum_{k<N}\delta_k$ therefore concentrate on $n=N-1$, and $\bar m(1)\to N-1$. Finally $P_N(1)$ is continuous across the edge, so it tends to the value in Theorem~\ref{thm:E2}. (b) $M_{\rm edge}$ lies between $\Pi S_\infty$ and $\Pi S_\infty/(1-\Pi)$. The comparison of sum and integral gives $I/u\le S_\infty\le I/u+f(w)$, and since $g(x)=\ln[(1+x/D)/(1+x/A)]$ is increasing, $J/u\le-\ln\Pi\le J/u+g(w)$ with $g(w)=I(w)$; the integral $\int_0^w g(x)/x\,dx$ equals $J(w)$.
+\end{proof}
+
+At the calibration and $w=\WMAX$ the computed edge margins for $N=2,\dots,12$ are $0.438$, $0.363$, $0.294$, $0.234$, $0.185$, $0.144$, $0.112$, $0.086$, $0.066$, $0.050$ and $0.038$. They decay roughly geometrically in $N$, which is why cell-by-cell arguments become expensive at large $\Ns$.
+
+\subsection{Small inattention: small \texorpdfstring{$\theta$}{theta}}
+
+For small $\theta$, $\Ns\approx\ln(A/D)/\theta$ is large, and the argument works in the variables of $\theta$ directly.
+
+\begin{proposition}[A transversality test]\label{prop:U}
+Let $\Ns=N\ge2$ and $a_N'(1):=\sum_{n<N}nc^s_n$. If
+\[
+N-\frac{I(w)}u-f(w)-\frac w{D+w}-\frac{a_N'(1)}{\mathcal{R}_{\min}}>0,
+\]
+then every zero of $F$ on $(0,1]$ is a transversal down-crossing, so there is at most one.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:identity}, $\e(h_N)=\sum p_j(T_j-1)\ge-S_\infty-x_0/(D+x_0)\ge-I(w)/u-f(w)-w/(D+w)$. Since $(R(\phiu)v_\rho)_0$ is increasing in $\rho$, $\e(\mathcal{R})\le\rho a_N'(\rho)/\mathcal{R}\le a_N'(1)/\mathcal{R}_{\min}$ at any zero, where $\mathcal{R}=K_N\rho^Nh_N>0$. Theorem~\ref{thm:factor} gives $F'<0$ there.
+\end{proof}
+
+\begin{theorem}[Small $\theta$]\label{thm:S6}
+At the calibration, for every $\theta\in(0,0.03]$ and every admissible $w$, $F$ has at most one zero on $(0,1]$, and any zero is a transversal down-crossing.
+\end{theorem}
+\begin{proof}[Proof (computer-assisted)]
+Fix $\theta\in(0,0.03]$ and an admissible $w$, and write $N:=\Ns$, $u=-\ln q$, $\ell:=\ln(A/D)$ and $L:=-\ln(1-\phis)$. Steps~1 to~4 are by hand; Step~5 is a computer evaluation.
+
+\emph{Step 1: preliminaries.} We have $\theta\le u\le\theta/(1-\theta)$. Since $\alpha_n<\phis$ iff $q^{n+1}>D/A$ iff $(n+1)u<\ell$, and knife edges are excluded, $Nu<\ell<(N+1)u$. Since $\alpha_1=A(1-q^2)\le1-0.97^2<\phis$, $N\ge2$. From $\mathrm{low}=Aq^N-D>0$ and $\mathrm{low}+\mathrm{gap}=\theta Aq^N$ we get $\mathrm{low}+\mathrm{gap}>\theta D$, so $\mathrm{low}\ge\theta D/2$ (Case~U) or $\mathrm{gap}\ge\theta D/2$ (Case~E/X). In Lemma~\ref{lem:F1}, $(\phis-\alpha_0)\gamma_0\le\phis\theta w$ and $(\phis-\alpha_0)(\phiu-\alpha_0)\le\phis\phiu$, so
+\[
+\mathcal{R}_{\min}\ge\underline{\mathcal{R}}(\theta):=\frac{\phiu-\phis-\phis\theta wG}{\phis\phiu},
+\]
+which is positive and decreasing in $\theta$. Also $\alpha_0\le\alpha_1\le2\theta A$, so $c^s_1=\gamma_0/((\phis-\alpha_0)(\phis-\alpha_1))\le\theta w/(\phis-2\theta A)^2$.
+
+\emph{Step 2: a bound on $K_{N-1}$.} Put $\psi(t):=\ln[w(1-e^{-t})/(Ae^{-t}-D)]$ for $0<t<\ell$; it is increasing. Since $\gamma_m/(\phis-\alpha_m)=w(1-q^{m+1})/(Aq^{m+1}-D)$, we have $\ln K_{N-1}=\sum_{j=1}^{N-1}\psi(ju)$, and because $\psi$ is increasing and $Nu<\ell$,
+\[
+\ln K_{N-1}\le\frac1u\int_u^{Nu}\psi\,dt=\frac1u\Big[\int_0^\ell\psi\,dt-\int_0^u\psi\,dt-\int_{Nu}^\ell\psi\,dt\Big].
+\]
+\emph{First integral.} With $y=e^{-t}$ and $c_0:=D/A=e^{-\ell}$,
+\[
+\int_0^\ell\psi\,dt=\int_{c_0}^1\ln\frac{w(1-y)}{Ay-D}\,\frac{dy}y=-\ell\ln\frac Aw+\int_{c_0}^1\frac{\ln(1-y)}y\,dy-\int_{c_0}^1\frac{\ln(y-c_0)}y\,dy .
+\]
+Writing $\ln(y-c_0)=\ln y+\ln(1-c_0/y)$ and substituting $z=c_0/y$ in the second part, the last integral equals $-\ell^2/2+\int_{c_0}^1\ln(1-z)\,dz/z$. So
+\[
+\int_0^\ell\psi\,dt=-\chi(w),\qquad\chi(w):=\ell\ln\frac Aw-\frac{\ell^2}2=\ell\ln\frac{\sqrt{AD}}w>0,
+\]
+positive because $w<\sqrt{AD}$. By the reflection formulas of the dilogarithm, $\chi(w)=\ell\ln(\phis/w)+\pi^2/6-\mathrm{Li}_2(c_0)+\mathrm{Li}_2(1-1/c_0)$, which is the form that the program of Step~5 evaluates.
+\emph{Second integral.} On $(0,u)$, $1-e^{-t}\ge te^{-t/2}$ and $Ae^{-t}-D\le A-D=\phis$, so $\psi(t)\ge\ln(w/\phis)+\ln t-t/2$ and
+\[
+-\frac1u\int_0^u\psi\,dt\le\ln\frac{\phis}w+1-\ln u+\frac u4 .
+\]
+\emph{Third integral.} The interval $(Nu,\ell)$ is shorter than $u$ and $\psi\ge\psi(Nu)$ on it, so $-u^{-1}\int_{Nu}^\ell\psi\,dt\le[-\psi(Nu)]^+$. Here $-\psi(Nu)=\ln[\mathrm{low}/(w(1-q^N))]$, and $q^{N+1}<D/A$ gives $\mathrm{low}<D\theta/q$ and $1-q^N>(\phis-\theta A)/(qA)$, so $-\psi(Nu)<\ln[\theta AD/(w(\phis-\theta A))]\le\ln[\theta A^2/(w(\phis-\theta A))]$. Together,
+\[
+\ln K_{N-1}\le-\frac{\chi(w)}u+\ln\frac{\phis}w+1-\ln u+\frac u2+\Big[\ln\frac{\theta A^2}{w(\phis-\theta A)}\Big]^+ .
+\]
+(Here $u/4$ has been replaced by the larger $u/2$.) Since $\chi>0$, $1/u\ge(1-\theta)/\theta$ and $\theta\le u\le\theta/(1-\theta)$, the right side is at most
+\[
+\Xi(\theta):=-\frac{(1-\theta)\chi(w)}\theta+\ln\frac{\phis}w+1-\ln\theta+\frac\theta{2(1-\theta)}+\Big[\ln\frac{\theta A^2}{w(\phis-\theta A)}\Big]^+ .
+\]
+The function $\Xi(\theta)-2\ln\theta$ is increasing on $(0,\chi/3)$: it is $-\chi/\theta-3\ln\theta$, whose derivative is $\chi/\theta^2-3/\theta$, plus nondecreasing terms.
+
+\emph{Step 3: Case~U} ($\mathrm{low}\ge\theta D/2$). We verify the test of Proposition~\ref{prop:U}. First, $N>\ell/u-1$ and $\ell-I(w)=\ln[(A+w)/(D+w)]=L$, so $N-I(w)/u\ge L/u-1\ge L(1-\theta)/\theta-1$; and $f(w)+w/(D+w)=w(1+\phis)/(1-\phis)$, because $A+w=1$ and $D+w=1-\phis$. Second, the ratios $c^s_{n+1}/c^s_n=\gamma_n/(\phis-\alpha_{n+1})$ increase in $n$ for $n+1<N$, so the sequence $(c^s_n)_{n<N}$ is log-convex and $c^s_n\le\max(c^s_1,c^s_{N-1})$ for $1\le n\le N-1$; hence $a_N'(1)\le\frac12N(N-1)(c^s_1+c^s_{N-1})$. Here $c^s_{N-1}=K_{N-1}/\mathrm{low}\le2e^{\Xi(\theta)}/(\theta D)$ and $N(N-1)\le(\ell/u)^2\le(\ell/\theta)^2$. With Step~1, the left side of the test is at least
+\[
+m_U(\theta):=\frac{b(\theta)}\theta-1-\frac{w(1+\phis)}{1-\phis},\qquad b(\theta):=L(1-\theta)-\frac{\ell^2w}{2(\phis-2\theta A)^2\,\underline{\mathcal{R}}(\theta)}-\frac{\ell^2e^{\Xi(\theta)}}{\theta^2D\,\underline{\mathcal{R}}(\theta)} .
+\]
+Each of the three terms of $b$ is nonincreasing in $\theta$ on $(0,\min(0.03,\chi/3)]$, by Step~2 and because $\underline{\mathcal{R}}(\theta)$ and $\phis-2\theta A$ decrease in $\theta$. So, if $\chi(w)>0.09$ and $m_U(0.03)>0$, then $b(0.03)>0$ and $m_U(\theta)\ge b(0.03)/\theta-1-w(1+\phis)/(1-\phis)\ge m_U(0.03)>0$ for every $\theta\le0.03$.
+
+\emph{Step 4: Case~E/X} ($\mathrm{gap}\ge\theta D/2$). By Lemma~\ref{lem:LXE}(iii), $F$ has no zero if $\mathrm{low}<\mathrm{low}_1:=\Pi(1)AD^2\theta^2/(2w\phis)$, and by Lemma~\ref{lem:LXE}(ii), using $\gamma_{N-1}\le w$, it has none if $\mathrm{low}>\mathrm{low}_2:=2wK_{N-1}/(\theta D\,\mathcal{R}_{\min})$. So $F$ has no zero on $(0,1]$ whenever $\mathrm{low}_1>\mathrm{low}_2$. By the proof of Corollary~\ref{cor:E2}(b), $\ln\Pi(1)\ge-J(w)/u-I(w)\ge-J(w)/\theta-I(w)$, where $J\ge0$. With Steps~1 and~2, $\ln(\mathrm{low}_1/\mathrm{low}_2)$ is at least
+\[
+m_E(\theta):=-\frac{J(w)}\theta-I(w)+\ln\frac{AD^2\theta^2}{2w\phis}-\Xi(\theta)-\ln\frac{2w}{\theta D\,\underline{\mathcal{R}}(\theta)} .
+\]
+As a function of $\theta$ this is $(\chi-J)/\theta+4\ln\theta$ plus nonincreasing terms, so it is decreasing on $(0,(\chi-J)/4)$. So, if $\chi(w)-J(w)>0.12$ and $m_E(0.03)>0$, then $m_E(\theta)>0$ for every $\theta\le0.03$.
+
+\emph{Step 5: evaluation at $\theta=0.03$.} It remains to show that $m_U(0.03)>0$, $m_E(0.03)>0$ and $\chi-J>0.12$ for every $w\in(0,\WMAX)$; then also $\chi>0.09$, as Step~3 needs, because $J\ge0$. These are functions of $w$ alone. The program \texttt{r15b.py} computes lower bounds of the three quantities on 2{,}933 intervals $[w_1,w_2]$ that cover $[10^{-12},\WMAX]$ (ratio $1.01$ up to $w=0.01$, then step $0.0002$). The elementary operations are carried out in interval arithmetic (\texttt{mpmath.iv}, 30 digits), with $\phis$ and $\phiu$ enclosed to $10^{-25}$. The bounds on $\chi$ and $J$ are not enclosed. On an interval, $\chi$ is bounded below by $\ell(w_1)\ln(\phis/w_2)+\pi^2/6-\mathrm{Li}_2(c_0(w_1))+\mathrm{Li}_2(1-1/c_0(w_2))$, by the monotonicity of each term in $w$, and $J$ is bounded above by $J(w_2)$, because $J$ increases in $w$: with $\Lambda(y):=\int_0^y\ln(1+t)\,dt/t$ we have $J(w)=\Lambda(w/D)-\Lambda(w/A)$ and $wJ'(w)=y_D\ln y_D-y_A\ln y_A>0$, where $y_D=(1-\phis)/D>y_A=1/A>1$. The two bounds are evaluated in ordinary arithmetic at 30 digits, the dilogarithms with \texttt{mpmath.polylog}, and $10^{-25}$ is subtracted from the bound on $\chi$ and added to the bound on $J$. This step therefore assumes that these 30-digit values are accurate to $10^{-25}$. The results are $m_U(0.03)\ge14.22$, $m_E(0.03)\ge13.04$ and $\chi-J\ge1.07$. The two ends of the range are not exact machine numbers, so \texttt{r15b\_ends.py} computes the same bounds on $[0.99\times10^{-12},1.01\times10^{-12}]$ and on $[\WMAX-0.0002,\WMAX+10^{-20}]$; they are at least $14.21$, $13.00$ and $1.07$. On $(0,10^{-12}]$ we have $\chi(w)\ge L\ln(\sqrt{AD}/w)>35$ and $J(w)\le w/D<10^{-11}$, and the terms in $\ln(1/w)$ are collected by hand: \texttt{r16b.py} (40 digits, the same treatment of the dilogarithms) gives $m_E(0.03)\ge42.686\ln(1/w)-45.24>0$ and $m_U(0.03)\ge41.686-10^{-9}$, because $L(1-\theta)/\theta-1\ge41.686$ and the three subtracted terms of $m_U$ are at most $6.5\times10^{-12}$, $1.01\times10^{-10}$ and $1.2\times10^{-470}$ there.
+
+So in Case~U every zero of $F$ is a transversal down-crossing and there is at most one (Proposition~\ref{prop:U}), and in Case~E/X there is no zero.
+\end{proof}
+
+Lemma~\ref{lem:LXE}(i) shows that zeros can only lie in the upper sliver $\mathrm{gap}\le K_N/\mathcal{R}_{\min}$, and the bound of Step~2 indicates that this sliver is exponentially thin in $\Ns$. Heuristically, the exponent gap $\chi-J\ge1.07$ separates the scale on which $\bar m$ moves away from $N-1$ from the scale on which $P_N(1)$ moves away from $M_{\rm edge}$; we do not use this remark.
+
+\subsection{Main theorem}
+
+\begin{theorem}[Single crossing in the sticky-information family]\label{thm:S7}
+At the calibration, for every admissible $(\theta,w)$, $\theta\in(0,1]$, $0<w<\WMAX$, the Keynesian indicator $F$ has at most one zero on $(0,1]$, and any zero is a transversal down-crossing. Hence, if $\Ns\ge1$, either the impact response to a peg rise is contractionary at every persistence $\rho\in[0,1]$, or there is a unique $\rho^*\in(0,1]$ such that it is contractionary for $\rho<\rho^*$ and expansionary for $\rho\in(\rho^*,1]$; if $\Ns=0$ it is expansionary at every $\rho\in[0,1]$.
+\end{theorem}
+\begin{proof}[Proof (computer-assisted)]
+Partition the parameter set as follows.
+\begin{itemize}[leftmargin=*]
+\item $\theta\ge0.6075$: $\Ns\ge2$ needs $A(1-q^2)<\phis$, i.e.\ $\theta<1-\sqrt{1-\phis/(1-\WMAX)}=0.607413\ldots$, so $\Ns\le1$ and Corollary~\ref{cor:S1} applies.
+\item $\theta\le0.03$: Theorem~\ref{thm:S6}.
+\item $\theta\in[0.03,0.61]$, $\Ns\le1$: Corollary~\ref{cor:S1}.
+\item $\theta\in[0.03,0.61]$, $\theta\ge\theta_H(w)$: Theorem~\ref{thm:Hregion}.
+\item $\theta\in[0.03,0.61]$, $2\le\Ns\le11$: the corner tables of Proposition~\ref{prop:corner}, in which every row is settled by Theorem~\ref{thm:Hregion}, Lemma~\ref{lem:M} with Lemma~\ref{lem:B}(iv), or Lemma~\ref{lem:LXE}(iii), each checked at named corners with interval arithmetic.
+\item $\theta\in[0.03,0.61]$, $\Ns\ge12$ (which forces $\theta<0.1443$): the interval check of Proposition~\ref{prop:cap}, which uses only Corollary~\ref{cor:S1}, Lemma~\ref{lem:LXE}, Lemma~\ref{lem:B}(i)--(iii) and Lemma~\ref{lem:M}, and which rests on the assumption about three library functions stated there.
+\end{itemize}
+In every case each zero is a transversal down-crossing, or there is none; a continuous function all of whose zeros are transversal down-crossings has at most one zero. Since $F(0)>0$ iff $\Ns\ge1$, the sign pattern follows.
+\end{proof}
+
+\begin{corollary}[A permanent rise]\label{cor:T3}
+At the calibration, let $\Ns\ge1$. A peg rise is contractionary on impact for every persistence $\rho\in[0,1]$, the permanent rise included, if and only if
+\[
+F(1)=\sum_k\frac{b^s_k}{1+t^s_k}+\sum_k\frac{b^u_k}{1+t^u_k}>0,
+\]
+with the coefficients of Corollary~\ref{cor:S1}. If $F(1)\le0$, the threshold $\rho^*$ lies in $(0,1]$.
+\end{corollary}
+\begin{proof}
+The zero of $F$ is unique and a down-crossing, $F(0)>0$, and $F$ is continuous on $[0,1]$.
+\end{proof}
+
+\begin{proposition}[Comparative statics near a knife edge]\label{prop:cs}
+At the calibration, fix $\Ns=N$ and $(\theta,w)$ in the cell, and let $\mathrm{gap}\downarrow0$. Then $\rho^{*N}=\mathrm{gap}\,\mathcal{R}(\rho^*)/(K_N\nu(\rho^*))$ with $\nu=1-\gamma_N\rho h_{N+1}\to1$ at $\rho=0$, so $\rho^*=[\mathrm{gap}\,\mathcal{R}(0)/K_N]^{1/N}(1+o(1))$, and $\partial\ln\rho^*/\partial x=N^{-1}\partial\ln\mathrm{gap}/\partial x+O(1)$ for $x\in\{\theta,w\}$. Since $\partial\,\mathrm{gap}/\partial w=-(1-q^{N+1})<0$ and $\partial\,\mathrm{gap}/\partial\theta=(N+1)q^NA>0$, in the sliver the threshold falls with forward weight $w$ and rises with $\theta$.
+\end{proposition}
+\begin{proof}
+At a zero $\mathcal{R}=K_N\rho^Nh_N$ and $h_N=\nu/\mathrm{gap}$, with $\nu$ continuous in all parameters at $\mathrm{gap}=0$ because $\alpha_{N+1}-\phis$ stays bounded away from $0$. Apply the implicit function theorem, valid because $F'(\rho^*)<0$ by Theorem~\ref{thm:S7}.
+\end{proof}
+
+\section{The computer-assisted step}\label{sec:cap}
+
+Every inequality checked by the computer in this section is a hand-proved sufficient condition from Section~\ref{sec:sticky}. The computer evaluates those conditions with outward-rounded enclosures: in multiprecision interval arithmetic for the corner tables, and in double precision with explicit widening, under the assumption stated in Proposition~\ref{prop:cap}, for the two-dimensional check. It never evaluates $F$ or $F'$ at sample points and never subdivides $\rho$.
+
+\subsection{Corner tables for \texorpdfstring{$2\le\Ns\le11$}{2 <= N* <= 11}}
+
+On a rectangle $[\theta_a,\theta_b]\times[w_a,w_b]$ and for a candidate $N$, each test below needs only values at named corners, by these monotonicity facts: $\alpha_n=(1-w)(1-q^{n+1})$ increases in $\theta$ and decreases in $w$; $\gamma_n=w(1-q^{n+1})$ increases in both; $\psi_k:=(\phis-\alpha_k)/(\phiu-\alpha_k)$ decreases in $\alpha_k$; $G$ increases in $w$ and decreases in $\theta$.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Empty.} No point of the rectangle has $\Ns=N$ if $\alpha_N(\theta_b,w_a)<\phis$ or $\alpha_{N-1}(\theta_a,w_b)\ge\phis$.
+\item \textbf{Test H.} $G(\theta_a,w_b)\le1$ (Theorem~\ref{thm:Hregion}).
+\item \textbf{Test M.} $N-1+\max\{1-G(\theta_a,w_b),\,B_4\}>\bar m^+$ (Lemma~\ref{lem:M}). Here $\delta_n=c^s_n(1-\prod_{k\le n}\psi_k)$, each factor is bounded at its own extreme corner to give $\delta_n\in[\delta_n^-,\delta_n^+]$, and $\bar m^+$ is the maximum of the weighted mean over this box of weights, attained by a threshold rule (weights $\delta_n^-$ below a cutoff and $\delta_n^+$ from it on), maximized over the $N+1$ cutoffs. $B_4$ is Lemma~\ref{lem:B}(iv) with $T_j$ evaluated at $(\theta_a,w_b)$ and $s=\max\{q_a^{N+1}A_b/D_b,\ q_a^{N+1}/(1-\phis-w_b\theta_b)\}$, which bounds both endpoint values of the M\"obius ratio over the rectangle; the sum is truncated with the tail bound $s^J\min(T_\infty,0)$.
+\item \textbf{Test T4.} Lemma~\ref{lem:LXE}(iii) with $\mathrm{low}^+=\phis-\alpha_{N-1}(\theta_a,w_b)$, $\mathrm{gap}^-=\alpha_N(\theta_a,w_b)-\phis>0$ and $\Pi(1)^-$ at $(\theta_a,w_b)$.
+\end{itemize}
+Lemma~\ref{lem:B}(iii) and (iv) need condition (Dec). It holds at every point used in this section: at $x=0$ it is $\theta A\le\phis$, which is $\alpha_0\le\phis$ and holds when $\Ns\ge1$; at $x=w$ it is $D(\theta-\phis)\le\phis qw$, which holds because $\theta\le0.62<\phis$ (see the proof of Theorem~\ref{thm:Hregion}).
+
+\begin{proposition}[Corner tables]\label{prop:corner}
+At the calibration, for every admissible $(\theta,w)$ in $[0.03,0.61]\times(0,\WMAX)$ with $2\le\Ns\le11$, $F$ has at most one zero on $(0,1]$, and any zero is a transversal down-crossing.
+\end{proposition}
+\begin{proof}[Proof (computer-assisted)]
+The starting rectangle is $[0.03,0.62]\times[0,\WMAX]$ with corners in double precision; the double nearest $0.03$ is below $0.03$, so the rectangle contains every $\theta\in[0.03,0.61]$. For each cell $N$ it is bisected in both directions, at most 15 times, until every rectangle is empty or passes Test H, M or T4. The interval program reads the stored rows and does not rebuild the bisection, so coverage is checked separately: the program \texttt{r9/tiling\_check.py} verifies in exact rational arithmetic, for each $N=2,\dots,11$, that the stored rows are the leaves of one bisection tree of the starting rectangle, so that they cover it without a hole, and that the rows at its top edge span the whole range of $\theta$. The resulting 17{,}587 rows (Table~\ref{tab:corner}) were each verified with \texttt{mpmath.iv} at 30 digits by the program \texttt{r9/ncover3\_iv2.py}: every constant ($\phis$, $\phiu$, $\WMAX$) is enclosed from the exact decimal inputs, rectangle endpoints are the exact binary values of the stored floats, the end points of the enclosures are copied without rounding, and each comparison uses the correct end point of each enclosure. In Test M the margin is formed from such end points by three additions or subtractions and one product at 50 digits, with a rounding error below $10^{-45}$, and a row counts as passed only if its margin exceeds $10^{-30}$. Rows whose top edge was the double-precision value of $\WMAX$, which lies $9.3\times10^{-17}$ below the true $(1-\phis)/2$, were widened by $2^{-50}$, to an upper edge above the true value; all widened rows pass. Every row passes. The earlier program \texttt{r9/ncover3\_iv.py} runs the same tests but copies the end points at 15 digits; for that reason it widened the top rows only to the double nearest the true $\WMAX$, which is $1.0\times10^{-17}$ below it. Its logs show the same counts and the same smallest margins, and the proof does not use them. The table counts every rectangle of the partition, empty or not: 17{,}587 rows in all, of which 14{,}889 are nonempty and are settled by one of the three tests; the empty rows need no test. Each nonempty count equals the H, M and T4 counts added up, and both columns equal those of the earlier double-precision run, so the two runs can be compared row for row.
+\end{proof}
+
+\begin{table}[!htb]
+\centering
+\caption{Corner tables for $\Ns=2,\dots,11$, certified in interval arithmetic at 30 digits. Margins are the smallest certified margin among the rows of each cell, rounded down.}\label{tab:corner}
+\begin{tabular}{rrrrrrr}
+\toprule
+$\Ns$ & rows (incl.\ empty) & nonempty & H & M & T4 & smallest margin\\
+\midrule
+2 & 19 & 13 & 6 & 7 & 0 & $5.17\times10^{-3}$\\
+3 & 49 & 40 & 6 & 20 & 14 & $3.4\times10^{-4}$\\
+4 & 118 & 89 & 6 & 50 & 33 & $2.65\times10^{-3}$\\
+5 & 214 & 180 & 7 & 103 & 70 & $2.60\times10^{-2}$\\
+6 & 436 & 368 & 8 & 222 & 138 & $4.35\times10^{-4}$\\
+7 & 826 & 697 & 9 & 422 & 266 & $1.10\times10^{-3}$\\
+8 & 1{,}477 & 1{,}245 & 11 & 735 & 499 & $9.22\times10^{-5}$\\
+9 & 2{,}599 & 2{,}211 & 12 & 1{,}332 & 867 & $1.48\times10^{-3}$\\
+10 & 4{,}432 & 3{,}764 & 9 & 2{,}265 & 1{,}490 & $7.43\times10^{-4}$\\
+11 & 7{,}417 & 6{,}282 & 11 & 3{,}773 & 2{,}498 & $9.76\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The two-dimensional interval check}
+
+\begin{proposition}[Interval check]\label{prop:cap}
+At the calibration, and under the assumption that the functions \texttt{log}, \texttt{exp} and \texttt{power} of the numerical library return values within one unit in the last place of the exact result, for every admissible $(\theta,w)\in[0.03,0.61]\times(0,\WMAX)$, $F$ has at most one zero on $(0,1]$, and any zero is a transversal down-crossing.
+\end{proposition}
+\begin{proof}[Proof (computer-assisted)]
+The domain is covered by a uniform grid of 6{,}850 boxes; failing boxes are split into four, at most 12 times. On each box, $\alpha_n$ and $\gamma_n$ are enclosed for $n\le81$, giving candidates $N_{lo}\le\Ns\le N_{hi}$ (the box must have $N_{hi}-N_{lo}\le2$ and $N_{hi}<80$). A box is settled when every candidate $N$ passes one of: $N=1$ (Corollary~\ref{cor:S1}); T1, T3 or T4 (Lemma~\ref{lem:LXE}); T34, meaning that the threshold of T4 on $\mathrm{low}$ exceeds that of T3, so that every point of the box with $\Ns=N$ passes one of them; or \eqref{eq:L1} with $\ell=\max$ of the bounds (i)--(iii) of Lemma~\ref{lem:B} at $\rho=1$, together with $AD>w^2$. On a box that straddles a knife edge a test is claimed only for the points where $\Ns$ equals the candidate. Arithmetic is double precision with every operation rounded outward by one ulp; powers $q^n$ are taken from the endpoints and widened by 4 ulps; logarithms are widened by 3 ulps; a division by an interval containing $0$ and the product $0\cdot\infty$ return $(-\infty,\infty)$, and every test is a strict comparison of endpoints, so a NaN or infinite enclosure fails safely. The widening by 3 and 4 units covers the error allowed by the assumption on the library functions; the floating-point standard does not guarantee that accuracy, and the box check was not repeated in a second arithmetic. Two steps of the program are not rounded outward in the strict sense: in the test of Lemma~\ref{lem:B}(ii) the integer powers of the ratio bound and the tail term are widened by one unit only, and the final comparison adds two numbers without a further rounding; each can move a computed bound by a few units in the last place. The upper corner of the grid is the double nearest $0.61$, which lies below $0.61$; the points above it have $\theta\ge0.6075$, so $\Ns\le1$ and Corollary~\ref{cor:S1} applies. The run settles 100\% of every strip using 66{,}826 boxes in total (Table~\ref{tab:cap}).
+\end{proof}
+
+\begin{table}[!htb]
+\centering
+\caption{The two-dimensional interval check (tests S1, T1, T3, T4, T34 and Lemma~\ref{lem:B}(i)--(iii) with \eqref{eq:L1}).}\label{tab:cap}
+\begin{tabular}{lrrrr}
+\toprule
+$\theta$ strip & starting boxes & left after first pass & deepest split & area settled\\
+\midrule
+0.03 -- 0.0775 & 1{,}200 & 511 & 3 & 100\%\\
+0.0775 -- 0.125 & 1{,}200 & 31 & 12 & 100\%\\
+0.125 -- 0.2125 & 900 & 58 & 11 & 100\%\\
+0.2125 -- 0.30 & 900 & 46 & 8 & 100\%\\
+0.30 -- 0.375 & 650 & 35 & 6 & 100\%\\
+0.375 -- 0.45 & 650 & 23 & 3 & 100\%\\
+0.45 -- 0.525 & 650 & 2 & 3 & 100\%\\
+0.525 -- 0.61 & 700 & 3 & 1 & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Proposition~\ref{prop:cap} covers the whole window on its own; in the proof of Theorem~\ref{thm:S7} it is needed only where neither Theorem~\ref{thm:Hregion} nor the corner tables apply, which is $\Ns\ge12$ with $\theta\in[0.03,0.1443)$, or 13.5\% of the window. Termination is not luck: T34 does not involve $\mathrm{low}$ and so is uniform at every lower edge, and Lemma~\ref{lem:B}(iii) does not involve $\mathrm{gap}$ and so is uniform at every upper edge. As a further check, which is not used in the proof and is not independent of it, the program \texttt{r15c.py} applies the same tests first and then certifies $F$ and $F'$ on $\rho$-boxes, with interval forward-mode differentiation, on the boxes that are left; it settles every box for $\theta\in[0.125,0.6]$.
+
+\paragraph{What is proved without a computer.} Corollary~\ref{cor:S1} ($\Ns\le1$), Theorem~\ref{thm:Hregion} (61.2\% of the window, every $\Ns$), Theorem~\ref{thm:E2} (every lower knife edge), the localization and exclusion lemmas, and the reductions in the proof of Theorem~\ref{thm:S6} (its Steps~1 to~4) are proved by hand. The corner tables are finite lists of evaluations at named corners; each row is a finite evaluation with explicit tail bounds. Only the region $\Ns\ge12$, $\theta\in[0.03,0.1443)$ requires the subdivision of Proposition~\ref{prop:cap}. A fully analytic proof there would need a lower bound on $P_N(1)$ in terms of $\lambda-1=\mathrm{low}/D$ with polynomial constants, uniform in $N\in[12,62]$, combined with the slack identity $N-1-\bar m=(N-1-m_1)\mathrm{low}/(\mathrm{low}+Q)$ at $\rho=1$, where $m_1$ is the mean over $n\le N-2$ and $Q:=\mathrm{low}\,\delta_{N-1}/\sum_{n<N-1}\delta_n$ has a finite positive limit as $\mathrm{low}\downarrow0$.
+
+\section{Relation to learning}\label{sec:learning}
+
+Least-squares learning of a perceived law of motion is not a series-agnostic linear operator, so it lies outside the classes above. It nevertheless offers a useful comparison. Suppose households and firms know the steady state and learn the slope $b$ in $y_t=b\,i_t$, $y=(x,\pi)'$, with the AR(1) policy process known, so $E_ty_{t+1}=b_{t-1}\rho\,i_t$.
+
+\begin{proposition}[Learning and the sign]\label{prop:L}
+(i) With beliefs predetermined at the announcement, $\pi_0=i_0[\rho((\beta+\sigma\kappa)b_\pi+\kappa b_x)-\sigma\kappa]$. (ii) If prior beliefs equal the MSV coefficients, every forecast error is zero, beliefs never move, and the whole path is the MSV path; in particular $\pi_0<0$ iff $\rho<\phis$. (iii) The map from perceived to realized slopes (the T-map of the learning literature, not a Toeplitz operator) is $T(b)=\rho Mb+B$ with $M=\begin{pmatrix}1&\sigma\\ \kappa&\beta+\sigma\kappa\end{pmatrix}$, whose eigenvalues are $1/\phis$ and $1/\phiu$, so the MSV slope is E-stable iff $\rho<\phis$. (iv) If the intercept is also learned, its T-map is $a\mapsto Ma$, which is E-unstable for every $\rho$ because $1/\phis>1$.
+\end{proposition}
+\begin{proof}
+(i) and (ii) are the date-0 equations with the stated forecasts; MSV coefficients are the fixed point of $T$. The characteristic polynomial of $M$ is $\lambda^2-(1+\beta+\sigma\kappa)\lambda+\beta$, the reciprocal of the New Keynesian quadratic. E-stability requires the eigenvalues of $DT=\rho M$ below one.
+\end{proof}
+
+So under slope-only learning the conventional sign coincides with the learnable outcome. The learnability half is classical (\hyperlink{cite.evanshonkapohja2001}{Evans and Honkapohja}, \hyperlink{cite.evanshonkapohja2001}{2001}; \hyperlink{cite.mccallum2007}{McCallum}, \hyperlink{cite.mccallum2007}{2007}), and \hyperlink{cite.gibbsmcclung2023}{Gibbs and McClung} (\hyperlink{cite.gibbsmcclung2023}{2023}) relate forward-guidance predictions to iterative E-stability. With intercept learning the peg is E-unstable (\hyperlink{cite.howitt1992}{Howitt}, \hyperlink{cite.howitt1992}{1992}; \hyperlink{cite.evansmcgough2018}{Evans and McGough}, \hyperlink{cite.evansmcgough2018}{2018}), and the proposition is a statement about the impact alone.
+
+\section{Numerical results}\label{sec:numerics}
+
+All numbers in this section use $\beta=0.99$, $\sigma=1$, $\kappa=0.1$ and are reproduced by the programs listed in Section~\ref{sec:ai}. They illustrate the theorems; none is used in a proof except where Section~\ref{sec:cap} says so.
+
+\paragraph{The vanishing-friction limit is not MSV.} Table~\ref{tab:nyq} compares the Nyquist-selection limit of Corollary~\ref{cor:nyqsel} with the MSV impact. The limit is positive for every $\rho$, while MSV is negative below $\phis$ and has a pole there. In three different Nyquist families the computed constant at $\lambda=0.01$ lies between $3.68$ and $3.72$, against the limiting value $(1+\phiu)/(\phiu-\phis)=3.686$ that the corollary predicts. A family that repairs the winding at a pair of loops $\pm\pi/2$ plus a reversed Nyquist excursion gives instead $(1+\rho)/(1-2\rho\cos\omega^*+\rho^2)$ in the $\phis$ term: predicted impacts $0.332$, $0.385$, $0.492$ at $\rho=0.3,0.6,0.9$, against finite-section values $0.335$, $0.389$, $0.496$ at $\lambda=0.01$, clearly different from the single-Nyquist values $0.266$, $0.299$, $0.410$.
+
+\begin{table}[!htb]
+\centering
+\caption{Impact per point of a peg rise: Nyquist-selection limit versus MSV. The entry of the limit at $\rho=1$ is the formula of Corollary~\ref{cor:nyqsel} evaluated at $\rho=1$; Theorem~\ref{thm:F2} covers $\rho<1$.}\label{tab:nyq}
+\begin{tabular}{lrr}
+\toprule
+$\rho$ & Nyquist limit & MSV\\
+\midrule
+0 & $+0.270$ & $-0.100$\\
+0.3 & $+0.266$ & $-0.216$\\
+0.6 & $+0.299$ & $-0.977$\\
+0.9 & $+0.410$ & $+1.264$\\
+1 (permanent) & $+0.492$ & $+1.000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Paths that are not AR(1).} In the all-pass family with $\lambda=0.03$, a one-period hike at date 1, announced at date 0, gives $\pi_0=-0.076$ per point, close to the limit formula's $-0.074$. That path is not monotone. Theorem~\ref{thm:D} does not extend to nonincreasing paths either, as powers of the all-pass symbol show.
+
+\begin{proposition}[The Fisherian sign does not extend to nonincreasing paths]\label{prop:powers}
+Let $B_c(t)=(1+ct^{-1})/(1+ct)$, $0<c<1$, be the symbol of Proposition~\ref{prop:allpass}, and let $a=B_c^k$ with an integer $k\ge2$. Then $T(a)$ is real, constant-preserving and determinate. For the nonnegative, nonincreasing rate path $i=(1,1,0,0,\dots)$ the impact response is
+\[
+\pi_0=c^*\,[W(\phis)-W(\phiu)],\qquad W(\varphi):=\frac{\big(1+\sum_jr_j\big)\prod_j(-r_j)}{c^k},
+\]
+where $r_1,\dots,r_k$ are the zeros in the open unit disc of the polynomial $Q_\varphi(t):=(t+c)^k-\varphi\,t^k(1+ct)^k$. As $c\to1$,
+\[
+\pi_0\to c^*\Big(1-k+\frac1{\phiu}\Big)<0 .
+\]
+So for every $k\ge2$ there are values of $c<1$ with $\pi_0<0$. At the calibration the computed values are $\pi_0=-0.0210$ for $(k,c)=(2,0.99)$, $-0.2566$ for $(3,0.9)$ and $-0.0098$ for $(4,0.5)$.
+\end{proposition}
+\begin{proof}
+\emph{Determinacy.} The function $(1+ct^{-1})^k$ is a polynomial in $t^{-1}$, and $(1+ct)^{-k}$ has an absolutely convergent power series on $\mathbb T$ because $c<1$; so $a$ lies in the Wiener algebra, with real coefficients and $a(1)=1$. On $\mathbb T$ the numerator of $B_c$ is the complex conjugate of its denominator, so $a=e^{i\psi}$ with $\psi(\omega)=-2k\arg(1+ce^{i\omega})$, which is continuous and $2\pi$-periodic because $\operatorname{Re}(1+ce^{i\omega})\ge1-c>0$. The curves $e^{i\tau\psi}$, $\tau\in[0,1]$, stay on the unit circle and deform $a$ to the constant $1$, and $\phis$, $\phiu$ are not on the unit circle. So $a-\phis$ and $a-\phiu$ have no zero on $\mathbb T$ and winding number zero, and the peg is determinate by Theorem~\ref{thm:A}.
+
+\emph{The impact.} For $\varphi\in\{\phis,\phiu\}$,
+\[
+a(t)-\varphi=\frac{t^{-k}Q_\varphi(t)}{(1+ct)^k},
+\]
+and $Q_\varphi$ has degree $2k$, leading coefficient $-\varphi c^k$ and $Q_\varphi(0)=c^k$. The winding number of $a-\varphi$ is the number of zeros of $Q_\varphi$ in the disc minus $k$, so $Q_\varphi$ has exactly $k$ zeros $r_j$ inside the unit circle and $k$ zeros $R_j$ outside. Hence $a-\varphi=b_-b_+$ with
+\[
+b_-(t)=\prod_j\Big(1-\frac{r_j}t\Big),\qquad b_+(t)=-\varphi c^k\,\frac{\prod_j(t-R_j)}{(1+ct)^k},
+\]
+and, as in the proof of Theorem~\ref{thm:D}, $((T(a)-\varphi)^{-1}i)_0=\sum_n\beta_ni_n/b_+(0)$, where $\sum_n\beta_ns^n=1/\prod_j(1-r_js)$, so $\beta_0=1$ and $\beta_1=\sum_jr_j$. The product of all zeros of $Q_\varphi$ is $Q_\varphi(0)/(-\varphi c^k)=-1/\varphi$, which gives $b_+(0)=-\varphi c^k\prod_j(-R_j)=c^k/\prod_j(-r_j)$. For $i=(1,1,0,\dots)$ this is $((T(a)-\varphi)^{-1}i)_0=W(\varphi)$, and \eqref{eq:pf} gives the formula for $\pi_0$. The zeros come in conjugate pairs, so $W$ is real.
+
+\emph{The limit.} As $c\to1$ the coefficients of $Q_\varphi$ converge to those of $(1+t)^k(1-\varphi t^k)$, a polynomial of the same degree $2k$, so the $2k$ zeros of $Q_\varphi$ converge to its zeros: $-1$ with multiplicity $k$, and the $k$ roots of $t^k=1/\varphi$. For $\varphi=\phis<1$ these roots have modulus $\phis^{-1/k}>1$, so for $c$ near $1$ the $k$ zeros near them lie outside the unit circle, and the $k$ zeros inside are the ones that tend to $-1$. Then $\sum_jr_j\to-k$ and $\prod_j(-r_j)\to1$, so $W(\phis)\to1-k$. For $\varphi=\phiu>1$ the roots of $t^k=1/\phiu$ have modulus $\phiu^{-1/k}<1$, so for $c$ near $1$ the $k$ zeros inside are the ones that tend to these roots. Their sum tends to $0$, because $k\ge2$, and $\prod_j(-r_j)\to-1/\phiu$, so $W(\phiu)\to-1/\phiu$. This gives the limit, which is negative because $1/\phiu<1\le k-1$.
+
+\emph{The three values} come from the program \texttt{allpass\_power.py}, which computes the zeros of $Q_\varphi$ at 40 digits and confirms each value by finite sections of the operator of sizes $2{,}000$ and $3{,}000$, to 8 decimals.
+\end{proof}
+
+For $k=1$, the family of Proposition~\ref{prop:allpass}, the same computation gives the positive limit $c^*(1+1/\phiu)/\phiu$. For $k=2$ the computed impact is $+0.0334$ at $c=0.9$ and $-0.0004$ at $c=0.97$, so the sign failure needs $c$ close to $1$; for AR(1) paths the same operators give $\pi_0>0$, as Theorem~\ref{thm:D} requires. A random search (program \texttt{mono.py}: 8{,}000 nonnegative nonincreasing paths across 40 random determinate constant-preserving symbols with one to three leads, up to three lags and one adaptive term) found no negative impact; the minimum of $\pi_0/i_0$ was $0.09$. This is a computed observation: the symbols drawn there contain no case of the kind in Proposition~\ref{prop:powers}.
+
+\paragraph{Checks of the exact formulas.} Theorem~\ref{thm:D} matches finite-section solutions to four decimals on 12 random determinate symbols. Theorem~\ref{thm:causal} matches 2{,}000 random causal horizon-dependent operators to $4\times10^{-12}$. Theorem~\ref{thm:H4} matches 400 random non-causal operators to within $10^{-12}$. Theorem~\ref{thm:P} agrees with the sign of row 0 of $R(\phis)R(\phiu)$ in 2{,}999 random positive matrices.
+
+\paragraph{Persistence.} Among 19{,}887 random first-order operators, the sign of $\pi_0(v_\rho)$ on $[0,1]$ changes zero times in 16{,}551 cases, once in 3{,}278 and at least twice in 58. A computed two-crossing example is Keynesian on $[0,0.567)$, Fisherian on $(0.568,0.90)$ and Keynesian again near $\rho=1$. With $P(\rho)=(\rho-0.2)(\rho-0.5)(\rho-0.8)$ the construction of Theorem~\ref{thm:U} gives sign changes at $0.209$, $0.482$ and $0.808$. In 6{,}000 random draws per cell, of which those that violate the hypotheses of Theorem~\ref{thm:boundedosc} are discarded, at most one crossing was found, while the bound $C(d,\bar\gamma)$ ranges from $7.6$ to $84$; the bound is finite but loose.
+
+\paragraph{Where a hike backfires in the sticky family.} On a grid of 1{,}525 points with $\theta\in[0.2,0.95]$ and $w\in[0.01,0.13]$, 1{,}079 points are Keynesian at every persistence ($\Ns\ge1$ and $F(1)>0$), 332 are Fisherian at every persistence ($\Ns=0$), and only 114 have a threshold inside $[0,1]$. Where both neighbouring thresholds exist, $\rho^*$ rises with $\theta$ (all 69 adjacent pairs) and falls with $w$ (all 84). Next to every knife edge $\alpha_{\Ns}=\phis$ there is a sliver in which $F(1)\to-\infty$ and a threshold $\rho^*\in(0,1)$ exists; by Lemma~\ref{lem:LXE}(i) the sliver lies inside $\mathrm{gap}\le K_{\Ns}/\mathcal{R}_{\min}$. Economically: on this grid, when attention at the announcement is low enough that $\Ns\ge1$, that is $\theta(1-w)<\phis$, a peg rise is contractionary on impact at every persistence, the permanent rise included, at 1{,}079 of the 1{,}193 points; it backfires when expectations are close to attentive at the announcement ($\Ns=0$) and in thin slivers at the knife edges.
+
+\paragraph{The closed-form region.} Table~\ref{tab:thetaH} gives the curve $\theta_H(w)$ of Theorem~\ref{thm:Hregion}.
+
+\begin{table}[!htb]
+\centering
+\caption{The curve $\theta_H(w)$ above which Theorem~\ref{thm:Hregion} proves single crossing by hand.}\label{tab:thetaH}
+\begin{tabular}{lccccccccc}
+\toprule
+$w$ & 0.01 & 0.02 & 0.04 & 0.06 & 0.08 & 0.10 & 0.12 & 0.13 & $\WMAX$\\
+$\theta_H(w)$ & 0.0285 & 0.059 & 0.1275 & 0.206 & 0.295 & 0.394 & 0.503 & 0.560 & 0.580\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Edge margins.} Theorem~\ref{thm:E2} agrees with direct summation of $\sum_jp_jT_j$ to 30 digits at $N\in\{2,3,7,12,30\}$ and $w\in\{0.001,0.03,0.08,\WMAX\}$ (largest difference $1.2\times10^{-30}$). On a grid of 400 values of $w$ per $N=2,\dots,12$, $M_{\rm edge}$ is strictly decreasing in $w$, from between $0.995$ and $0.999$ at the smallest $w$ of the grid to the values listed after Corollary~\ref{cor:E2}; we have no proof of this monotonicity and use it nowhere. Along the edges, $\theta\ln M_{\rm edge}$ equals $-0.47$, $-0.52$, $-0.57$ and $-0.59$ at $N=12$, $24$, $48$, $64$ for $w=\WMAX$, approaching $-J(\WMAX)=-0.674$ slowly, as Corollary~\ref{cor:E2}(b) predicts.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The sign of a peg rise under behavioral expectations is not a matter of equilibrium selection once the operator makes the peg determinate, and the results above describe it for several operator classes. In the constant-preserving convolution class determinacy forces a Nyquist distortion and the neo-Fisherian sign for every AR(1) peg, though not for every nonincreasing rate path (Proposition~\ref{prop:powers}). In Adams's wider class the sign is decided at the announcement: by one weight for causal operators, by higher-order attention for positive operators, and, for persistent hikes, by a generating function that no coarser inequality can replace. In the sticky-information model the answer has a single threshold in persistence, proved for every admissible $(\theta,w)$ at the calibration by a computer-assisted proof, and at that calibration a permanent rise is contractionary iff one explicit series is positive.
+
+Several problems remain open. (1) A fully analytic proof of Theorem~\ref{thm:S7} on the region $\Ns\ge12$, $\theta\in[0.03,0.1443)$, via the one-variable bound described at the end of Section~\ref{sec:cap}, and a proof of single crossing for other values of $(\beta,\sigma,\kappa)$. (2) Single crossing for operators outside the sticky family with $\Ns\ge2$; the identity of Proposition~\ref{prop:identity} extends to any operator whose Fisherian resolvent has a series with $\rho$-free ratio and monotone term ratios. (3) A characterization of the determinate constant-preserving symbols in $\T$ for which every nonnegative nonincreasing rate path has $\pi_0>0$. (4) A sharp bound on sign changes in terms of the distance $d$ of announcement weights from $\phis$ alone. (5) Frictions in social memory and intertemporal coordination in the sense of \hyperlink{cite.angeletoslian2023}{Angeletos and Lian} (\hyperlink{cite.angeletoslian2023}{2023}), which are not series-agnostic operators on outcomes. They select the equilibrium that the Taylor principle selects, the MSV solution; by Corollary~\ref{cor:notMSV}, for $\rho<\phis$ that equilibrium cannot be reached by determinate constant-preserving operators in $\T$.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Every statement and every proof was derived again in a separate AI-assisted reading. That reading found no main theorem false at the calibration, and it led to these changes against the first draft. A conjecture that the neo-Fisherian sign holds for every nonincreasing rate path was false; it is replaced by a counterexample (Proposition~\ref{prop:powers}). Three statements were corrected: Corollary~\ref{cor:notMSV} is about constant-preserving operators; Theorem~\ref{thm:boundedosc} has the hypothesis $\alpha_n\le1$ and the constant $\max(1,\sigma\kappa)$; and the convergence in Proposition~\ref{prop:allpass} holds on $\ell^p$, $1<p<\infty$, and on $c_0$, not on $\ell^\infty$. The single-crossing theorem (Theorem~\ref{thm:S7}) and the statements that depend on it are now stated for the calibration, for which they are proved, and the summary statements say how much of the proof rests on the computer. The proof of Theorem~\ref{thm:S6}, an outline in the draft, is written out. Short proofs were added for Corollaries~\ref{cor:notMSV}, \ref{cor:nyqsel}, \ref{cor:P1} and~\ref{cor:U1} and for Propositions~\ref{prop:G3} and~\ref{prop:R0}. The descriptions of several cited works were corrected, and the winding-number criterion is credited as known.
+
+The statements of Sections~\ref{sec:model} to~\ref{sec:positive} and Proposition~\ref{prop:L} are proved by hand, for general parameters. In Section~\ref{sec:sticky} the closed form, Corollary~\ref{cor:S1}, the factorization, the identity of Proposition~\ref{prop:identity}, Lemma~\ref{lem:B}, Theorem~\ref{thm:Hregion}, Lemma~\ref{lem:LXE}, Theorem~\ref{thm:E2}, Corollary~\ref{cor:E2} and Proposition~\ref{prop:U} are proved by hand, from Lemma~\ref{lem:F1} on under the standing assumption stated there. Proposition~\ref{prop:powers} is proved by hand, except that its three numerical values are computed. Three statements rest on a computer check, and with them Theorem~\ref{thm:S7}, Corollary~\ref{cor:T3} and Proposition~\ref{prop:cs}. Theorem~\ref{thm:S6} rests on an evaluation in interval arithmetic at 30 digits with padded point values of the dilogarithm, which are assumed accurate to $10^{-25}$. Proposition~\ref{prop:corner} rests on 17{,}587 rows checked in interval arithmetic at 30 digits and on an exact check that the rows cover the starting rectangle. Proposition~\ref{prop:cap} rests on 66{,}826 boxes checked in double precision with outward rounding, under the assumption that the library's logarithm, exponential and power functions are accurate to one unit in the last place; two steps of that program are not rounded outward in the strict sense, as its proof says. The following are computed and not proved: every number in Section~\ref{sec:numerics}, the random searches and the grid of 1{,}525 points included; the edge margins listed after Corollary~\ref{cor:E2} and their monotonicity in $w$; the area shares of 61\%, 25\% and 13.5\%; and the further check on $\rho$-boxes.
+
+The programs were run again on another occasion. Of 201 numbers compared with the first draft, 198 agreed, and the three that did not are corrected in this version: a lower bound in the proof of Theorem~\ref{thm:S6} that had been rounded up, the accuracy quoted for Theorem~\ref{thm:H4}, and the number of Nyquist families in Section~\ref{sec:numerics}. The runs behind Propositions~\ref{prop:corner} and~\ref{prop:cap} gave the saved tables and logs again, row for row and line for line. In the interval check of the corner tables the end points of the enclosures had been copied at 15 digits, which left the top edge of the tables $1.0\times10^{-17}$ below the true $\WMAX$; the check was run again with exact end points and a top edge above $\WMAX$, and every row passes.
+
+\textbf{Limits:} The single-crossing theorem and the statements of Sections~\ref{sec:sticky} and~\ref{sec:cap} that depend on it are proved for one calibration, $\beta=0.99$, $\sigma=1$, $\kappa=0.1$; for other parameter values single crossing is proved only for $\Ns\le1$ and, under the standing assumption of Section~\ref{sec:sticky}, on the closed-form region. The results concern the response of inflation on impact; the later path is treated only in special cases. The operators are linear, series-agnostic and act on outcomes. Learning rules are not of this form and are treated only in the comparison of Section~\ref{sec:learning}; dispersed information is not treated. The double-precision check assumes the accuracy of three library functions, and the evaluation for $\theta\le0.03$ assumes the accuracy of the dilogarithm values. The corner tables and the box check are finite computations that a reader checks by running the programs, not by reading. Section~\ref{sec:numerics} is numerical. The paper contains no empirical work.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs (Python~3 with NumPy and mpmath~1.3.0 (\hyperlink{cite.mpmath}{{The mpmath development team}}, \hyperlink{cite.mpmath}{2023}); SciPy is needed by \texttt{r14a.py}, \texttt{r15b.py} (and through it \texttt{r15b\_ends.py}), \texttt{r10c.py} and \texttt{r13h.py}) and their saved outputs are at \url{https://github.com/tatashbar/neo-fisherian-sign-behavioral-expectations}. Each program prints the numbers it reproduces. \texttt{nf.py} holds the core routines (roots, finite sections, Toeplitz factorization). Theorems~\ref{thm:D} and~\ref{thm:F2}, Corollary~\ref{cor:nyqsel} and the finite-section values of Section~\ref{sec:numerics}: \texttt{randcheck.py}, \texttt{famG.py}, \texttt{famH.py}, \texttt{nyq.py}, \texttt{nyq2.py}, \texttt{pair.py}, \texttt{pair2.py}, \texttt{checks2.py}; the limit column of Table~\ref{tab:nyq} is the closed form of Corollary~\ref{cor:nyqsel}, which \texttt{closed\_forms.py} evaluates together with the other closed-form numbers of the text (among them the row $\rho=1$ of Table~\ref{tab:nyq}, the bound $0.607413$ and the distance of the double-precision $\WMAX$ from its true value). Proposition~\ref{prop:powers}: \texttt{allpass\_power.py}; the random search over nonincreasing paths: \texttt{mono.py}. Section~\ref{sec:wider} and Theorem~\ref{thm:P}: \texttt{adams\_class.py}, \texttt{thmH.py}, \texttt{thmP.py}. Theorems~\ref{thm:R}, \ref{thm:U}, \ref{thm:boundedosc} and~\ref{thm:S}: \texttt{first\_order.py}, \texttt{r5.py}, \texttt{r5b.py}, \texttt{univ.py}, \texttt{r7.py}. Scans of the factorization, the localization and small $\theta$: \texttt{r8*.py} to \texttt{r13*.py}; comparative statics and the grid of 1{,}525 points: \texttt{r10c.py}. Theorem~\ref{thm:S6}: \texttt{r15b.py}, \texttt{r15b\_ends.py} and \texttt{r16b.py}, with \texttt{r14a.py} for a scan. Proposition~\ref{prop:corner}: \texttt{r9/ncover3.py} (the tables, stored as \texttt{*.pkl}), \texttt{r9/ncover3\_mp.py}, \texttt{r9/ncover3\_iv2.py} (the interval check; \texttt{r9/ncover3\_iv.py} is its earlier form, with saved outputs \texttt{ncover3\_iv\_*.txt}) and \texttt{r9/tiling\_check.py} (the cover). Proposition~\ref{prop:cap}: \texttt{r15a.py}, \texttt{r16a.py} and \texttt{r17a.py}, run with \texttt{NOM=1 NOT2=1 NOG=1} (commands in \texttt{logs\_r20/abl.sh}, saved outputs \texttt{abl\_*.txt}); the further check on $\rho$-boxes: \texttt{r15c.py}. Theorem~\ref{thm:E2}, Corollary~\ref{cor:E2} and the edge scans: \texttt{r21/}. The area shares and Table~\ref{tab:thetaH}: \texttt{areas.py}. The file \texttt{outputs/README.md} in the repository gives the command behind each saved output.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{adams2026}
+Jonathan~J. Adams.
+\newblock Equilibrium determinacy with behavioral expectations.
+\newblock \emph{Journal of Economic Dynamics and Control}, 183:\penalty0
+  105255, 2026.
+\newblock Earlier version: University of Florida, Department of Economics,
+  Working Paper 001008 (2023).
+
+\bibitem{alsadoon2020}
+Majid~M. Al-Sadoon.
+\newblock The spectral approach to linear rational expectations models.
+\newblock \emph{Econometric Theory}, 42\penalty0 (1):\penalty0 135--191, 2026.
+
+\bibitem{angeletoshuo2021}
+George-Marios Angeletos and Zhen Huo.
+\newblock Myopia and anchoring.
+\newblock \emph{American Economic Review}, 111\penalty0 (4):\penalty0
+  1166--1200, 2021.
+
+\bibitem{angeletoslian2018}
+George-Marios Angeletos and Chen Lian.
+\newblock Forward guidance without common knowledge.
+\newblock \emph{American Economic Review}, 108\penalty0 (9):\penalty0
+  2477--2512, 2018.
+
+\bibitem{angeletoslian2023}
+George-Marios Angeletos and Chen Lian.
+\newblock Determinacy without the {T}aylor principle.
+\newblock \emph{Journal of Political Economy}, 131\penalty0 (8):\penalty0
+  2125--2164, 2023.
+
+\bibitem{amrs2026}
+Adrien Auclert, Evan Majic, Matthew Rognlie, and Ludwig Straub.
+\newblock Determinacy and large-scale solutions in the sequence space.
+\newblock \emph{Journal of Political Economy Macroeconomics}, 2026.
+\newblock Published online 18 November 2026, \doi{10.1086/745015}.
+
+\bibitem{bilbiie2022}
+Florin~O. Bilbiie.
+\newblock Neo-{F}isherian policies and liquidity traps.
+\newblock \emph{American Economic Journal: Macroeconomics}, 14\penalty0
+  (4):\penalty0 378--403, 2022.
+
+\bibitem{blanchardkahn1980}
+Olivier~Jean Blanchard and Charles~M. Kahn.
+\newblock The solution of linear difference models under rational expectations.
+\newblock \emph{Econometrica}, 48\penalty0 (5):\penalty0 1305--1311, 1980.
+
+\bibitem{bgs2018}
+Pedro Bordalo, Nicola Gennaioli, and Andrei Shleifer.
+\newblock Diagnostic expectations and credit cycles.
+\newblock \emph{Journal of Finance}, 73\penalty0 (1):\penalty0 199--227, 2018.
+
+\bibitem{bottcher2006}
+Albrecht B{\"o}ttcher and Bernd Silbermann.
+\newblock \emph{Analysis of {T}oeplitz Operators}.
+\newblock Springer, Berlin, 2nd edition, 2006.
+
+\bibitem{cfp2015}
+Charles~T. Carlstrom, Timothy~S. Fuerst, and Matthias Paustian.
+\newblock Inflation and output in {N}ew {K}eynesian models with a transient
+  interest rate peg.
+\newblock \emph{Journal of Monetary Economics}, 76:\penalty0 230--243, 2015.
+
+\bibitem{coburn1966}
+L.~A. Coburn.
+\newblock Weyl's theorem for nonnormal operators.
+\newblock \emph{Michigan Mathematical Journal}, 13\penalty0 (3):\penalty0
+  285--288, 1966.
+
+\bibitem{cochrane2017}
+John~H. Cochrane.
+\newblock {M}ichelson-{M}orley, {F}isher, and {O}ccam: The radical implications
+  of stable quiet inflation at the zero bound.
+\newblock \emph{NBER Macroeconomics Annual}, 32:\penalty0 113--226, 2017.
+\newblock Volume for 2017, issued in April 2018.
+
+\bibitem{cochrane2024}
+John~H. Cochrane.
+\newblock Expectations and the neutrality of interest rates.
+\newblock \emph{Review of Economic Dynamics}, 53:\penalty0 194--223, 2024.
+
+\bibitem{dupraz2023}
+St{\'e}phane Dupraz and Magali Marx.
+\newblock Anchoring boundedly rational expectations.
+\newblock Working Paper 936, Banque de France, December 2023.
+
+\bibitem{evanshonkapohja2001}
+George~W. Evans and Seppo Honkapohja.
+\newblock \emph{Learning and Expectations in Macroeconomics}.
+\newblock Princeton University Press, Princeton, 2001.
+
+\bibitem{evansmcgough2018}
+George~W. Evans and Bruce McGough.
+\newblock Interest-rate pegs in {N}ew {K}eynesian models.
+\newblock \emph{Journal of Money, Credit and Banking}, 50\penalty0
+  (5):\penalty0 939--965, 2018.
+
+\bibitem{farhiwerning2019}
+Emmanuel Farhi and Iv{\'a}n Werning.
+\newblock Monetary policy, bounded rationality, and incomplete markets.
+\newblock \emph{American Economic Review}, 109\penalty0 (11):\penalty0
+  3887--3928, 2019.
+
+\bibitem{friedman1968}
+Milton Friedman.
+\newblock The role of monetary policy.
+\newblock \emph{American Economic Review}, 58\penalty0 (1):\penalty0 1--17,
+  1968.
+
+\bibitem{gabaix2020}
+Xavier Gabaix.
+\newblock A behavioral {N}ew {K}eynesian model.
+\newblock \emph{American Economic Review}, 110\penalty0 (8):\penalty0
+  2271--2327, 2020.
+
+\bibitem{gsw2019}
+Mariana Garc{\'\i}a-Schmidt and Michael Woodford.
+\newblock Are low interest rates deflationary? {A} paradox of perfect-foresight
+  analysis.
+\newblock \emph{American Economic Review}, 109\penalty0 (1):\penalty0 86--120,
+  2019.
+
+\bibitem{gls2018}
+Julio Gar{\'\i}n, Robert Lester, and Eric Sims.
+\newblock Raise rates to raise inflation? {N}eo-{F}isherianism in the {N}ew
+  {K}eynesian model.
+\newblock \emph{Journal of Money, Credit and Banking}, 50\penalty0
+  (1):\penalty0 243--259, 2018.
+
+\bibitem{gasperrahman2004}
+George Gasper and Mizan Rahman.
+\newblock \emph{Basic Hypergeometric Series}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 2004.
+
+\bibitem{gibbsmcclung2023}
+Christopher~G. Gibbs and Nigel McClung.
+\newblock Does my model predict a forward guidance puzzle?
+\newblock \emph{Review of Economic Dynamics}, 51:\penalty0 393--423, 2023.
+
+\bibitem{hales2005}
+Thomas~C. Hales.
+\newblock A proof of the {K}epler conjecture.
+\newblock \emph{Annals of Mathematics}, 162\penalty0 (3):\penalty0 1065--1185,
+  2005.
+
+\bibitem{howitt1992}
+Peter Howitt.
+\newblock Interest rate control and nonconvergence to rational expectations.
+\newblock \emph{Journal of Political Economy}, 100\penalty0 (4):\penalty0
+  776--800, 1992.
+
+\bibitem{karlin1968}
+Samuel Karlin.
+\newblock \emph{Total Positivity}, volume~1.
+\newblock Stanford University Press, Stanford, 1968.
+
+\bibitem{lanford1982}
+Oscar~E. Lanford~III.
+\newblock A computer-assisted proof of the {F}eigenbaum conjectures.
+\newblock \emph{Bulletin of the American Mathematical Society (N.S.)},
+  6\penalty0 (3):\penalty0 427--434, 1982.
+
+\bibitem{mankiwreis2002}
+N.~Gregory Mankiw and Ricardo Reis.
+\newblock Sticky information versus sticky prices: A proposal to replace the
+  {N}ew {K}eynesian {P}hillips curve.
+\newblock \emph{Quarterly Journal of Economics}, 117\penalty0 (4):\penalty0
+  1295--1328, 2002.
+
+\bibitem{mccallum2007}
+Bennett~T. McCallum.
+\newblock E-stability vis-{\`a}-vis determinacy results for a broad class of
+  linear rational expectations models.
+\newblock \emph{Journal of Economic Dynamics and Control}, 31\penalty0
+  (4):\penalty0 1376--1391, 2007.
+
+\bibitem{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock SIAM, Philadelphia, 2009.
+
+\bibitem{onatski2006}
+Alexei Onatski.
+\newblock Winding number criterion for existence and uniqueness of equilibrium
+  in linear rational expectations models.
+\newblock \emph{Journal of Economic Dynamics and Control}, 30\penalty0
+  (2):\penalty0 323--345, 2006.
+
+\bibitem{schaefer1974}
+Helmut~H. Schaefer.
+\newblock \emph{Banach Lattices and Positive Operators}.
+\newblock Springer, Berlin, 1974.
+
+\bibitem{sgu2017}
+Stephanie Schmitt-Groh{\'e} and Mart{\'\i}n Uribe.
+\newblock Liquidity traps and jobless recoveries.
+\newblock \emph{American Economic Journal: Macroeconomics}, 9\penalty0
+  (1):\penalty0 165--204, 2017.
+
+\bibitem{mpmath}
+{The mpmath development team}.
+\newblock mpmath: a {P}ython library for arbitrary-precision floating-point
+  arithmetic (version 1.3.0).
+\newblock \url{https://mpmath.org/}, 2023.
+
+\bibitem{tucker2002}
+Warwick Tucker.
+\newblock A rigorous {ODE} solver and {S}male's 14th problem.
+\newblock \emph{Foundations of Computational Mathematics}, 2\penalty0
+  (1):\penalty0 53--117, 2002.
+
+\bibitem{tucker2011}
+Warwick Tucker.
+\newblock \emph{Validated Numerics: A Short Introduction to Rigorous
+  Computations}.
+\newblock Princeton University Press, Princeton, 2011.
+
+\bibitem{uribe2022}
+Mart{\'\i}n Uribe.
+\newblock The neo-{F}isher effect: Econometric evidence from empirical and
+  optimizing models.
+\newblock \emph{American Economic Journal: Macroeconomics}, 14\penalty0
+  (3):\penalty0 133--162, 2022.
+
+\bibitem{woodford2019}
+Michael Woodford.
+\newblock Monetary policy analysis when planning horizons are finite.
+\newblock \emph{NBER Macroeconomics Annual}, 33:\penalty0 1--50, 2019.
+
+\end{thebibliography}
+
+\end{document}

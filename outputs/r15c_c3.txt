@@ -1,0 +1,10 @@
+$ cd code && python3 -B r15c.py 0.3 0.375 13 50 9
+depth 0 boxes 650 certified 637 remaining 13 area 0.98000000
+depth 1 boxes 52 certified 50 remaining 2 area 0.99923077
+depth 2 boxes 8 certified 8 remaining 0 area 1.00000000
+## stderr
+code\r15a.py:102: RuntimeWarning: overflow encountered in divide
+  thr4=dn3(P1lo/(w*PHS/(A*D*th*gap)).hi)
+code\r15a.py:26: RuntimeWarning: invalid value encountered in multiply
+  c=np.stack([s.lo*o.lo,s.lo*o.hi,s.hi*o.lo,s.hi*o.hi])
+## exit code 0, wall time 84.4 s

@@ -1,0 +1,6 @@
+$ cd code/r9 && python3 -B ncover3_mp.py ncover3_8_12.pkl 8 9 10 11
+N* 8 rows 1245 all pass at 30 digits; smallest margin 9.22e-5
+N* 9 rows 2211 all pass at 30 digits; smallest margin 0.001485
+N* 10 rows 3764 all pass at 30 digits; smallest margin 0.0007438
+N* 11 rows 6282 all pass at 30 digits; smallest margin 9.761e-5
+## exit code 0, wall time 607 s (run in a copy of the edited code, four runs at a time)

@@ -1,0 +1,4 @@
+$ cd code && python3 -B r16b.py
+E/X: mE >= 42.6862*ln(1/w) + (-45.2381)  -> at w=1e-12: >= 1134.22, increasing as w decreases
+U: exponent p=40.686; on (0,w0]: a1<=1e-10 lin<=6.49e-12 top<=0; mU >= 41.6862
+## exit code 0, wall time 1.2 s

@@ -1,0 +1,14 @@
+$ cd code && NOM=1 NOT2=1 NOG=1 LEFTDIR=r20 python3 -B r17a.py 0.3 0.375 13 50 16
+  depth 0 left 35 hand 0.94615 lemmaM 0.00000
+  depth 1 left 67 hand 0.97423 lemmaM 0.00000
+  depth 2 left 109 hand 0.98952 lemmaM 0.00000
+  depth 3 left 143 hand 0.99656 lemmaM 0.00000
+  depth 4 left 123 hand 0.99926 lemmaM 0.00000
+  depth 5 left 58 hand 0.99991 lemmaM 0.00000
+  depth 6 left 0 hand 1.00000 lemmaM 0.00000
+theta 0.3000-0.3750: hand 1.0000 + Lemma M 0.0000 = 1.00000; left -0.00000
+## stderr
+<string>:48: RuntimeWarning: overflow encountered in divide
+code\r15a.py:26: RuntimeWarning: invalid value encountered in multiply
+  c=np.stack([s.lo*o.lo,s.lo*o.hi,s.hi*o.lo,s.hi*o.hi])
+## exit code 0, wall time 7.9 s

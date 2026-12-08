@@ -1,0 +1,24 @@
+$ python areas.py
+phis = 0.7329156312386984   WMAX = (1 - phis)/2 = 0.1335421843806508
+
+Shares of the window [0.03, 0.61] x (0, WMAX)
+  closed-form region, theta >= theta_H(w)            0.6121
+  N* <= 1                                            0.1215  (inside the closed-form region: True)
+  2 <= N* <= 11 below theta_H (corner tables)        0.2530
+  N* >= 12 below theta_H (box check)                 0.1349
+  sum of the three parts                             1.0000
+
+Largest theta with N* >= 12 (w -> WMAX): 0.144298
+Largest theta with N* >= 2  (w -> WMAX): 0.607413
+theta_H(WMAX) = 0.580137
+
+The curve theta_H(w)
+  w = 0.0100   theta_H = 0.02849
+  w = 0.0200   theta_H = 0.05916
+  w = 0.0400   theta_H = 0.12750
+  w = 0.0600   theta_H = 0.20588
+  w = 0.0800   theta_H = 0.29482
+  w = 0.1000   theta_H = 0.39423
+  w = 0.1200   theta_H = 0.50285
+  w = 0.1300   theta_H = 0.55973
+  w = 0.1335   theta_H = 0.58014

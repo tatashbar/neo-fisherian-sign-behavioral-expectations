@@ -1,0 +1,16 @@
+$ cd code && python3 -B r14a.py
+min kappa-J = 1.0756 at w=0.1335
+theta=0.00001  min Lambda*_lb=64011.09  min ln(low1/low2)=107505.58
+theta=0.00010  min Lambda*_lb=6469.60  min ln(low1/low2)=10835.64
+theta=0.00101  min Lambda*_lb=626.13  min ln(low1/low2)=1026.96
+theta=0.00499  min Lambda*_lb=121.44  min ln(low1/low2)=185.47
+theta=0.01000  min Lambda*_lb=57.21  min ln(low1/low2)=80.45
+theta=0.02000  min Lambda*_lb=25.06  min ln(low1/low2)=29.43
+theta=0.03000  min Lambda*_lb=14.24  min ln(low1/low2)=13.12
+theta=0.04000  min Lambda*_lb=8.74  min ln(low1/low2)=5.30
+theta=0.05000  min Lambda*_lb=5.37  min ln(low1/low2)=0.80
+theta=0.06000  min Lambda*_lb=3.05  min ln(low1/low2)=-2.06
+theta=0.07000  min Lambda*_lb=1.32  min ln(low1/low2)=-4.02
+theta=0.08000  min Lambda*_lb=-0.07  min ln(low1/low2)=-5.41
+first failure (np.float64(0.052500000000000005), np.float64(4.712644070696108), np.float64(-0.02940203365406191))
+## exit code 0, wall time 77.9 s

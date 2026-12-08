@@ -1,0 +1,2 @@
+$ cd code && python3 -B nf.py
+## exit code 0, wall time 1.4 s

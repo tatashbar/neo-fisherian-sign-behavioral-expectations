@@ -1,0 +1,10 @@
+$ cd code && NOM=1 LEFTDIR=r19 python3 -B r17a.py 0.45 0.525 13 50 14
+  depth 0 left 2 hand 0.99692 lemmaM 0.00000
+  depth 1 left 4 hand 0.99846 lemmaM 0.00000
+  depth 2 left 6 hand 0.99942 lemmaM 0.00000
+  depth 3 left 0 hand 1.00000 lemmaM 0.00000
+theta 0.4500-0.5250: hand 1.0000 + Lemma M 0.0000 = 1.00000; left 0.00000
+## stderr
+code\r15a.py:26: RuntimeWarning: invalid value encountered in multiply
+  c=np.stack([s.lo*o.lo,s.lo*o.hi,s.hi*o.lo,s.hi*o.hi])
+## exit code 0, wall time 3.8 s

@@ -1,0 +1,12 @@
+$ cd code && python3 -B thmP.py
+Impact iff: 2999/2999 agree; Keynesian-for-all cases 2908
+Global iff: 1993/1993 agree
+adaptive g=.95, theta=0.5: e00=0.475, series term@600=1.49e-113, min M0=0.000e+00 at m=1, AR(.8) pi0=-0.434
+adaptive g=.95, theta=0.7: e00=0.665, series term@600=5.04e-26, min M0=0.000e+00 at m=1, AR(.8) pi0=-2.085
+adaptive g=.95, theta=0.8: e00=0.760, series term@600=2.75e+09, min M0=-5.972e+01 at m=0, AR(.8) pi0=6.033
+adaptive g=.95, theta=0.95: e00=0.902, series term@600=1.40e+54, min M0=-1.240e+01 at m=0, AR(.8) pi0=1.252
+0.05F+0.95adaptive(.95), theta=0.5: e00=0.451, series term@600=7.00e+75, min M0=-1.489e+00 at m=2, AR(.8) pi0=-0.451
+0.05F+0.95adaptive(.95), theta=0.7: e00=0.632, series term@600=9.32e+77, min M0=-6.275e+00 at m=1, AR(.8) pi0=-0.691
+0.05F+0.95adaptive(.95), theta=0.8: e00=0.722, series term@600=4.54e+78, min M0=-2.081e+01 at m=1, AR(.8) pi0=-4.629
+0.05F+0.95adaptive(.95), theta=0.95: e00=0.857, series term@600=3.26e+79, min M0=-1.700e+01 at m=0, AR(.8) pi0=1.464
+## exit code 0, wall time 85.2 s

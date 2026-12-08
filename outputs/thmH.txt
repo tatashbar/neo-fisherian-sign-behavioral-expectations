@@ -1,0 +1,14 @@
+$ cd code && python3 -B thmH.py
+phs,phu 0.7329156312386982 1.378195479872413
+ThmH: worst rel err 2.965849787983643e-12 sign mismatches 0
+g=0.5: wind(a-phs)=1, wind(a-phu)=0, pi0 sign if bounded=-1.0
+g=0.7: wind(a-phs)=1, wind(a-phu)=0, pi0 sign if bounded=-1.0
+g=0.75: wind(a-phs)=1, wind(a-phu)=0, pi0 sign if bounded=1.0
+g=0.8: wind(a-phs)=1, wind(a-phu)=0, pi0 sign if bounded=1.0
+g=0.84: wind(a-phs)=1, wind(a-phu)=0, pi0 sign if bounded=1.0
+g=0.85: wind(a-phs)=0, wind(a-phu)=0, pi0 sign if bounded=1.0
+g=0.9: wind(a-phs)=0, wind(a-phu)=0, pi0 sign if bounded=1.0
+g=0.99: wind(a-phs)=0, wind(a-phu)=0, pi0 sign if bounded=1.0
+threshold 2phs/(1+phs)= 0.8458757230030938
+Schur: worst rel err 3.523051627988009e-13 mismatch 0 fisherian 86 keynesian 314
+## exit code 0, wall time 180.8 s

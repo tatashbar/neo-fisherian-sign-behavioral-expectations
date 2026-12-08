@@ -1,0 +1,24 @@
+$ cd code/r21 && python3 -B layer.py
+N 3 w 0.020 margin from upper to lower edge: 2.767 ... 2.284  min 2.284  decreasing in theta: False
+N 3 w 0.070 margin from upper to lower edge: 2.096 ... 0.9183  min 0.9183  decreasing in theta: False
+N 3 w 0.120 margin from upper to lower edge: 1.282 ... 0.4952  min 0.4952  decreasing in theta: False
+N 3 w 0.134 margin from upper to lower edge: 1.039 ... 0.4181  min 0.4181  decreasing in theta: False
+N 8 w 0.020 margin from upper to lower edge: 7.599 ... 7.791  min 7.599  decreasing in theta: False
+N 8 w 0.070 margin from upper to lower edge: 6.6 ... 7.327  min 6.6  decreasing in theta: False
+N 8 w 0.120 margin from upper to lower edge: 5.669 ... 4.585  min 4.585  decreasing in theta: False
+N 8 w 0.134 margin from upper to lower edge: 5.44 ... 2.597  min 2.597  decreasing in theta: False
+N 12 w 0.020 margin from upper to lower edge: 11.44 ... 11.72  min 11.44  decreasing in theta: False
+N 12 w 0.070 margin from upper to lower edge: 10.1 ... 11.23  min 10.1  decreasing in theta: False
+N 12 w 0.120 margin from upper to lower edge: 9.25 ... 10.87  min 9.25  decreasing in theta: False
+N 12 w 0.134 margin from upper to lower edge: 9.257 ... 10.22  min 9.257  decreasing in theta: False
+N 16 w 0.020 margin from upper to lower edge: 15.28 ... 15.66  min 15.28  decreasing in theta: False
+N 16 w 0.070 margin from upper to lower edge: 13.66 ... 15.15  min 13.66  decreasing in theta: False
+N 16 w 0.120 margin from upper to lower edge: 13.33 ... 14.98  min 13.33  decreasing in theta: False
+N 16 w 0.134 margin from upper to lower edge: 13.66 ... 14.92  min 13.66  decreasing in theta: False
+N 8 w 0.070 P_edge 0.4072 1e-40:0.407 1e-37:0.407 1e-34:0.407 1e-31:0.407 1e-28:0.407 1e-25:0.407 1e-22:0.407 1e-19:0.407 1e-16:0.407 1e-13:0.407 1e-10:0.407 1e-7:0.618 1e-4:7.14
+N 8 w 0.134 P_edge 0.1119 1e-40:0.112 1e-37:0.112 1e-34:0.112 1e-31:0.112 1e-28:0.112 1e-25:0.112 1e-22:0.112 1e-19:0.112 1e-16:0.112 1e-13:0.112 1e-10:0.112 1e-7:0.112 1e-4:0.605
+N 12 w 0.070 P_edge 0.2689 1e-40:0.269 1e-37:0.269 1e-34:0.269 1e-31:0.269 1e-28:0.269 1e-25:0.269 1e-22:0.269 1e-19:0.269 1e-16:0.269 1e-13:0.269 1e-10:0.669 1e-7:11.0 1e-4:11.2
+N 12 w 0.134 P_edge 0.03754 1e-40:0.0375 1e-37:0.0375 1e-34:0.0375 1e-31:0.0375 1e-28:0.0375 1e-25:0.0375 1e-22:0.0375 1e-19:0.0375 1e-16:0.0375 1e-13:0.0375 1e-10:0.0376 1e-7:0.0664 1e-4:8.0
+N 16 w 0.070 P_edge 0.1722 1e-40:0.172 1e-37:0.172 1e-34:0.172 1e-31:0.172 1e-28:0.172 1e-25:0.172 1e-22:0.172 1e-19:0.172 1e-16:0.173 1e-13:0.875 1e-10:14.9 1e-7:15.2 1e-4:15.2
+N 16 w 0.134 P_edge 0.01162 1e-40:0.0116 1e-37:0.0116 1e-34:0.0116 1e-31:0.0116 1e-28:0.0116 1e-25:0.0116 1e-22:0.0116 1e-19:0.0116 1e-16:0.0116 1e-13:0.0116 1e-10:0.0131 1e-7:1.39 1e-4:14.8
+## exit code 0, wall time 354.9 s

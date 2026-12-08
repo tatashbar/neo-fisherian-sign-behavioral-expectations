@@ -1,0 +1,7 @@
+$ cd code && NOM=1 LEFTDIR=r19 python3 -B r17a.py 0.375 0.45 13 50 14
+  depth 0 left 23 hand 0.96462 lemmaM 0.00000
+  depth 1 left 20 hand 0.99231 lemmaM 0.00000
+  depth 2 left 1 hand 0.99990 lemmaM 0.00000
+  depth 3 left 0 hand 1.00000 lemmaM 0.00000
+theta 0.3750-0.4500: hand 1.0000 + Lemma M 0.0000 = 1.00000; left 0.00000
+## exit code 0, wall time 3.7 s

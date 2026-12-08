@@ -1,0 +1,4 @@
+$ cd code && python3 -B r15c.py 0.375 0.45 13 50 9
+depth 0 boxes 650 certified 648 remaining 2 area 0.99692308
+depth 1 boxes 8 certified 8 remaining 0 area 1.00000000
+## exit code 0, wall time 87.2 s

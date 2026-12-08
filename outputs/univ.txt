@@ -1,0 +1,21 @@
+$ cd code && python3 -B univ.py
+roots (0.2, 0.5, 0.8) coeffs [-0.08  0.66 -1.5   1.  ] alpha [0.7454 0.7341 0.7373 0.7479]
+  sign changes at rho ~ [0.209 0.482 0.808]
+  rho=0.1: finite=+4.6308e+00 formula=+4.6308e+00
+  rho=0.35: finite=-1.3362e+00 formula=-1.3362e+00
+  rho=0.65: finite=+1.8349e+00 formula=+1.8349e+00
+  rho=0.95: finite=-7.6731e+00 formula=-7.6731e+00
+roots (0.1, 0.3, 0.5, 0.7, 0.9) coeffs [-0.0094  0.1689 -0.95    2.3    -2.5     1.    ] alpha [0.8387 0.7335 0.7347 0.737  0.7421 0.7579]
+  sign changes at rho ~ [0.934]
+  rho=0.1: finite=+2.9062e-01 formula=+2.9062e-01
+  rho=0.35: finite=+3.4826e-01 formula=+3.4826e-01
+  rho=0.65: finite=+2.3668e-01 formula=+2.3668e-01
+  rho=0.95: finite=-1.9154e-01 formula=-1.9154e-01
+--- quintic with larger scale
+  sign changes at rho ~ [0.1 0.3 0.5 0.7 0.9]
+  rho=0.2: finite=-1.6434e+03 formula=-1.6434e+03
+  rho=0.4: finite=+7.0466e+02 formula=+7.0466e+02
+  rho=0.6: finite=-7.0417e+02 formula=-7.0417e+02
+  rho=0.8: finite=+1.6439e+03 formula=+1.6439e+03
+  rho=0.95: finite=-4.8646e+03 formula=-4.8646e+03
+## exit code 0, wall time 150.3 s

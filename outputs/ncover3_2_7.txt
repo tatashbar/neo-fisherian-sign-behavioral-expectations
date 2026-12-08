@@ -1,0 +1,8 @@
+$ cd code/r9 && python3 -B ncover3.py 2 7 15
+N* 2 {'empty': 6, 'H': 6, 'M': 7} rows 13 min margin 0.0052 fail area 0.00e+00
+N* 3 {'empty': 9, 'H': 6, 'M': 20, 'T4': 14} rows 40 min margin 0.0003 fail area 0.00e+00
+N* 4 {'empty': 29, 'H': 6, 'M': 50, 'T4': 33} rows 89 min margin 0.0027 fail area 0.00e+00
+N* 5 {'empty': 34, 'H': 7, 'M': 103, 'T4': 70} rows 180 min margin 0.0260 fail area 0.00e+00
+N* 6 {'M': 222, 'H': 8, 'empty': 68, 'T4': 138} rows 368 min margin 0.0004 fail area 0.00e+00
+N* 7 {'empty': 129, 'H': 9, 'M': 422, 'T4': 266} rows 697 min margin 0.0011 fail area 0.00e+00
+## exit code 0, wall time 3.4 s

@@ -1,0 +1,13 @@
+$ cd code && python3 -B r10c.py
+threshold cases: 114 of 1525  K-all: 1079  F-all: 332
+d rho*/d theta: >0 69  <0 0
+d rho*/d w   : >0 0  <0 84
+w=0.010:   K   K   K   K   K   K   K   K   F   F   F 
+w=0.030:   K   K   K   K   K   K   K   K   F   F   F 
+w=0.050:   K   K   K   K   K   K   K   K   F   F   F 
+w=0.070:   K   K   K   K   K  0.74  K   K   F   F   F 
+w=0.090:   K   K   K  0.53  K  0.21  K   K   K   F   F 
+w=0.110:   K   K   K   K   K   K  0.96  K   K   F   F 
+w=0.130:   K   K   K   K   K   K  0.43  K   K   F   F 
+thetas: [0.2   0.275 0.35  0.425 0.5   0.575 0.65  0.725 0.8   0.875 0.95 ]
+## exit code 0, wall time 11.8 s

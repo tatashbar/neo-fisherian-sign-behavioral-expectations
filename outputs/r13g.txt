@@ -1,0 +1,11 @@
+$ cd code && python3 -B r13g.py
+edge points 30049
+Lambda<=0 on upper side: count 856  min theta 0.30962260376729456
+lower-sliver gap (ln low1-ln low2)<=0: count 1841  min theta 0.09839373228871479
+theta in [0.00,0.05): min Lambda=23.20  min ln(low1/low2)=8.5
+theta in [0.05,0.10): min Lambda=10.05  min ln(low1/low2)=-0.3
+theta in [0.10,0.15): min Lambda=5.61  min ln(low1/low2)=-2.5
+theta in [0.15,0.20): min Lambda=3.29  min ln(low1/low2)=-3.3
+theta in [0.20,0.30): min Lambda=0.62  min ln(low1/low2)=-3.7
+theta in [0.30,0.60): min Lambda=-0.78  min ln(low1/low2)=-3.6
+## exit code 0, wall time 41.3 s

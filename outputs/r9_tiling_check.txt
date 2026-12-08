@@ -1,0 +1,16 @@
+$ cd r9 && python tiling_check.py ncover3_2_7.pkl ncover3_8_12.pkl
+starting rectangle: theta in [0.03, 0.62], w in [0.0, 0.1335421843806508] (floats, taken as exact binary numbers)
+contains 0.03 <= theta <= 0.61: True
+true (1 - phis)/2 lies strictly between float WMAX and float WMAX + 1e-16: True
+ncover3_2_7.pkl  N* =  2  OK    19 leaves of one bisection tree, deepest split 4, areas add up exactly, 7 rows at the top edge; labels H:6 M:7 empty:6; rows with another label: 0
+ncover3_2_7.pkl  N* =  3  OK    49 leaves of one bisection tree, deepest split 7, areas add up exactly, 9 rows at the top edge; labels H:6 M:20 T4:14 empty:9; rows with another label: 0
+ncover3_2_7.pkl  N* =  4  OK    118 leaves of one bisection tree, deepest split 8, areas add up exactly, 10 rows at the top edge; labels H:6 M:50 T4:33 empty:29; rows with another label: 0
+ncover3_2_7.pkl  N* =  5  OK    214 leaves of one bisection tree, deepest split 9, areas add up exactly, 9 rows at the top edge; labels H:7 M:103 T4:70 empty:34; rows with another label: 0
+ncover3_2_7.pkl  N* =  6  OK    436 leaves of one bisection tree, deepest split 10, areas add up exactly, 10 rows at the top edge; labels H:8 M:222 T4:138 empty:68; rows with another label: 0
+ncover3_2_7.pkl  N* =  7  OK    826 leaves of one bisection tree, deepest split 11, areas add up exactly, 14 rows at the top edge; labels H:9 M:422 T4:266 empty:129; rows with another label: 0
+ncover3_8_12.pkl  N* =  8  OK    1477 leaves of one bisection tree, deepest split 12, areas add up exactly, 13 rows at the top edge; labels H:11 M:735 T4:499 empty:232; rows with another label: 0
+ncover3_8_12.pkl  N* =  9  OK    2599 leaves of one bisection tree, deepest split 13, areas add up exactly, 16 rows at the top edge; labels H:12 M:1332 T4:867 empty:388; rows with another label: 0
+ncover3_8_12.pkl  N* = 10  OK    4432 leaves of one bisection tree, deepest split 14, areas add up exactly, 14 rows at the top edge; labels H:9 M:2265 T4:1490 empty:668; rows with another label: 0
+ncover3_8_12.pkl  N* = 11  OK    7417 leaves of one bisection tree, deepest split 15, areas add up exactly, 15 rows at the top edge; labels H:11 M:3773 T4:2498 empty:1135; rows with another label: 0
+ncover3_8_12.pkl  N* = 12  (not used in the paper)  tiling OK  11989 leaves of one bisection tree, deepest split 15, areas add up exactly, 16 rows at the top edge; labels FAIL:84 H:9 M:6051 T4:3986 empty:1859; rows with another label: 84
+RESULT: PASS: for every N* from 2 to 11 the stored rows cover the starting rectangle

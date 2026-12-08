@@ -1,0 +1,9 @@
+$ python r15b_ends.py
+w=0.01 kappa closed 5.2866456911 quad 5.2866456911 | J closed 0.0284502612 quad 0.0284502612
+w=0.07 kappa closed 2.8097269261 quad 2.8097269261 | J closed 0.2539076908 quad 0.2539076908
+w=0.13 kappa closed 1.8054143118 quad 1.8054143118 | J closed 0.6421992927 quad 0.6421992927
+lower end  w in [9.9e-13, 1.01e-12]
+   Case U margin >= 41.686   Case E/X margin >= 1133.759   chi - J >= 35.5936
+upper end  w in [0.1333421843806508903322, 0.1335421843806508903422]
+   Case U margin >= 14.216   Case E/X margin >= 13.004   chi - J >= 1.0722
+RESULT: PASS

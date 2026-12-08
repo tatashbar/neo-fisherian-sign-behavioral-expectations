@@ -1,0 +1,7 @@
+$ cd code && python3 -B r15c.py 0.45 0.525 13 50 9
+depth 0 boxes 650 certified 646 remaining 4 area 0.99384615
+depth 1 boxes 16 certified 16 remaining 0 area 1.00000000
+## stderr
+code\r15a.py:26: RuntimeWarning: invalid value encountered in multiply
+  c=np.stack([s.lo*o.lo,s.lo*o.hi,s.hi*o.lo,s.hi*o.hi])
+## exit code 0, wall time 165.9 s

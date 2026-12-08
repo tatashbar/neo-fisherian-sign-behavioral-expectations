@@ -1,0 +1,5 @@
+$ cd code && python3 -B nyq.py
+lam 0.3 a(1) 1.0 a(-1) 0.9999999999999996 wind 0 0 mindist 0.2670843687613018
+lam 0.1 a(1) 1.0 a(-1) 1.0000000000000004 wind 0 0 mindist 0.2670843687613018
+lam 0.03 a(1) 1.0 a(-1) 0.9999999999999982 wind 0 0 mindist 0.2670843687613018
+## exit code 0, wall time 2.7 s

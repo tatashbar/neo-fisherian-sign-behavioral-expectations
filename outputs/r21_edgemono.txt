@@ -1,0 +1,13 @@
+$ cd code/r21 && python3 -B edgemono.py
+2 P at w->0+: 0.9985  at WMAX: 0.438  theta range 0.4834-0.6074  strictly decreasing on grid: True
+3 P at w->0+: 0.9982  at WMAX: 0.3628  theta range 0.3562-0.4638  strictly decreasing on grid: True
+4 P at w->0+: 0.9979  at WMAX: 0.2938  theta range 0.2813-0.3734  strictly decreasing on grid: True
+5 P at w->0+: 0.9976  at WMAX: 0.2344  theta range 0.2322-0.312  strictly decreasing on grid: True
+6 P at w->0+: 0.9972  at WMAX: 0.1849  theta range 0.1976-0.2678  strictly decreasing on grid: True
+7 P at w->0+: 0.9969  at WMAX: 0.1444  theta range 0.172-0.2344  strictly decreasing on grid: True
+8 P at w->0+: 0.9966  at WMAX: 0.1119  theta range 0.1522-0.2084  strictly decreasing on grid: True
+9 P at w->0+: 0.9962  at WMAX: 0.08596  theta range 0.1365-0.1876  strictly decreasing on grid: True
+10 P at w->0+: 0.9959  at WMAX: 0.06561  theta range 0.1238-0.1706  strictly decreasing on grid: True
+11 P at w->0+: 0.9955  at WMAX: 0.04977  theta range 0.1132-0.1563  strictly decreasing on grid: True
+12 P at w->0+: 0.9952  at WMAX: 0.03754  theta range 0.1042-0.1443  strictly decreasing on grid: True
+## exit code 0, wall time 445.4 s

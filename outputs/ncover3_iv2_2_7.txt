@@ -1,0 +1,13 @@
+$ cd code/r9 && python3 -B ncover3_iv2.py ncover3_2_7.pkl
+ordinary context: 50 digits (169 bits); interval context: 30 digits (103 bits)
+float WMAX            = 0.1335421843806507968821506
+true WMAX lies in       [0.1335421843806508903322001, 0.1335421843806508903322001]
+top edge used (WUP)   = 0.1335421843806516850605703   (above the true WMAX by 7.95e-16)
+N* 2 rows 19 nonempty 13 H 6 M 7 T4 0 empty 6 top rows widened 7 FAILED 0 smallest margin 0.005171   (2 s)
+N* 3 rows 49 nonempty 40 H 6 M 20 T4 14 empty 9 top rows widened 9 FAILED 0 smallest margin 0.00034   (3 s)
+N* 4 rows 118 nonempty 89 H 6 M 50 T4 33 empty 29 top rows widened 10 FAILED 0 smallest margin 0.002657   (4 s)
+N* 5 rows 214 nonempty 180 H 7 M 103 T4 70 empty 34 top rows widened 9 FAILED 0 smallest margin 0.02601   (6 s)
+N* 6 rows 436 nonempty 368 H 8 M 222 T4 138 empty 68 top rows widened 10 FAILED 0 smallest margin 0.0004355   (12 s)
+N* 7 rows 826 nonempty 697 H 9 M 422 T4 266 empty 129 top rows widened 14 FAILED 0 smallest margin 0.001106   (26 s)
+RESULT: PASS: every row of N* = 2, 3, 4, 5, 6, 7 passes
+## exit code 0, wall time 27 s

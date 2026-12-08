@@ -1,0 +1,32 @@
+{
+  "title": "When Does a Rate Hike Backfire? Behavioral Expectation Operators, Interest-Rate Pegs and the Sign of the Inflation Response",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>In the textbook New Keynesian model a credible rise in a pegged nominal interest rate raises inflation on impact, the neo-Fisherian sign, but only after an equilibrium has been selected among infinitely many. We ask what happens when the selection is done by expectations instead: households and firms form forecasts with a linear behavioral operator in the series-agnostic class of Adams (2026), and the peg equilibrium is unique and bounded. We prove four sets of results. First, for time-invariant (Toeplitz) operators that preserve constants, determinacy is equivalent to two winding conditions (a known criterion), a parity argument shows that they force the forecast's gain at the Nyquist frequency to lie between the two rational-expectations roots, and no family converging to rational expectations in norm is determinate. Second, every determinate member of that class gives the neo-Fisherian sign on impact for every autoregressive peg rise, permanent included, though not for every nonincreasing rate path; vanishing-friction limits, given by an explicit formula under regularity conditions, depend on the family, and for persistence below the stable root they never equal the minimum-state-variable equilibrium. Third, in Adams's wider class the sign is decided by attention at the announcement date: for causal operators exactly by one weight, and for operators with nonnegative weights by an if-and-only-if condition on higher-order attention. For a persistent hike no coarser inequality is possible: a universality theorem shows that the impact response can approximate, up to a scale factor, any continuous function of persistence. Fourth, for sticky information over a hybrid forecast we obtain a closed form through Heine's transformation and prove, at a standard calibration of the model (beta = 0.99, sigma = 1, kappa = 0.1), that the impact response changes sign at most once in persistence, from contractionary to expansionary, for every admissible attention rate and forward weight. The proof is computer-assisted. It combines hand-proved lemmas, among them an exact identity for the elasticity of the Fisherian resolvent and a closed form for the margin on every knife edge, with interval-arithmetic checks by computer: in the parameter window with attention rates between 0.03 and 0.61, a closed-form region proved by hand covers 61 percent of the area, tables of 17,587 rectangles cover 25 percent, and a subdivision into boxes covers the remaining 13.5 percent; attention rates below 0.03 also rest on a computer evaluation. The box check runs in double precision with outward rounding and assumes the accuracy of the library's logarithm, exponential and power functions. At that calibration a peg rise is contractionary on impact at every persistence, the permanent rise included, if and only if one explicit series is positive.</p><p><strong>Status.</strong> Version 1.0, 8 December 2026. Not yet peer reviewed. Every statement and every proof was derived again in a separate AI-assisted reading. That reading found no main theorem false at the calibration, and it led to changes against the first draft: a conjecture that the neo-Fisherian sign holds for every nonincreasing rate path was false and is replaced by a counterexample, three statements were corrected, and the single-crossing theorem and the statements that depend on it are stated for the calibration, for which they are proved. The programs were run again: of 201 numbers compared with the first draft, 198 agreed, and the three that did not are corrected in this version. The statements of Sections 3 to 7 are proved by hand, for general parameters. The single-crossing theorem is proved for one calibration, and its proof rests on three computer checks: an evaluation in interval arithmetic at 30 digits with padded point values of the dilogarithm, which are assumed accurate to 10^-25; 17,587 table rows checked in interval arithmetic at 30 digits; and 66,826 boxes checked in double precision with outward rounding, under the assumption that the library's logarithm, exponential and power functions are accurate to one unit in the last place. The results concern the response of inflation on impact. Every number in the numerical section, the area shares of 61, 25 and 13.5 percent and the edge margins are computed, not proved. The winding-number criterion for determinacy is known (Onatski 2006; Auclert, Majic, Rognlie and Straub 2026), and two rows of the paper's first table follow from Adams (2026). Paper, programs and saved outputs: https://github.com/tatashbar/neo-fisherian-sign-behavioral-expectations.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable 5.2 (Anthropic) and Astra 6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "interest-rate pegs",
+    "neo-Fisherian effect",
+    "behavioral expectations",
+    "Toeplitz operators",
+    "determinacy",
+    "sticky information",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.jedc.2026.105255",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}

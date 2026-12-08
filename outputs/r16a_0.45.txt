@@ -1,0 +1,6 @@
+$ cd code && python3 -B r16a.py 0.45 0.525 13 50 5
+theta 0.4500-0.5250: T1-T4 alone 0.8003 | Gamma alone 0.6462 | union 0.8003 | left for rho-boxes 0.1997
+## stderr
+code\r15a.py:26: RuntimeWarning: invalid value encountered in multiply
+  c=np.stack([s.lo*o.lo,s.lo*o.hi,s.hi*o.lo,s.hi*o.hi])
+## exit code 0, wall time 105.2 s

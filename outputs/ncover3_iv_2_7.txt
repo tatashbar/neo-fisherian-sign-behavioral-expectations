@@ -1,0 +1,8 @@
+$ cd code/r9 && python3 -B ncover3_iv.py ncover3_2_7.pkl
+N* 2 rows 19 nonempty 13 top rows widened 7 FAILED 0 smallest certified margin 0.005171
+N* 3 rows 49 nonempty 40 top rows widened 9 FAILED 0 smallest certified margin 0.00034
+N* 4 rows 118 nonempty 89 top rows widened 10 FAILED 0 smallest certified margin 0.002657
+N* 5 rows 214 nonempty 180 top rows widened 9 FAILED 0 smallest certified margin 0.02601
+N* 6 rows 436 nonempty 368 top rows widened 10 FAILED 0 smallest certified margin 0.0004355
+N* 7 rows 826 nonempty 697 top rows widened 14 FAILED 0 smallest certified margin 0.001106
+## exit code 0, wall time 25.1 s

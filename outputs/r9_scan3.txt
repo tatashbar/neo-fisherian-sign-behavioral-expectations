@@ -1,0 +1,7 @@
+$ cd code/r9 && python3 -B scan3.py
+N* 2 cases 495 min 0.4582 at theta 0.602 w 0.1298 rho 1.000 | share>0 1.000
+N* 3 cases 344 min 0.4095 at theta 0.459 w 0.1305 rho 1.000 | share>0 1.000
+N* 4 cases 207 min 0.3985 at theta 0.352 w 0.1108 rho 1.000 | share>0 1.000
+N* 5 cases 173 min 0.3957 at theta 0.289 w 0.1042 rho 1.000 | share>0 1.000
+total 1219
+## exit code 0, wall time 44.1 s

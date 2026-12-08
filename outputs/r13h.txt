@@ -1,0 +1,7 @@
+$ cd code && python3 -B r13h.py
+L=1.3202 R0=0.6388
+w=0.0499 kappa=3.259 I=0.166  c=0.158
+w=0.1332 kappa=1.755 I=0.670  c=0.677
+w=0.1335 kappa=1.749 I=0.674  c=0.680
+min(kappa-J)=1.076   min(L-c)=0.640
+## exit code 0, wall time 5.5 s

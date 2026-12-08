@@ -1,0 +1,18 @@
+$ cd code/r9 && python3 -B lemB.py
+bound violations vs exact series (2% sample): 0
+band (w>=0.09, N* 2-5): test B holds at 10729 of 14510 grid points
+N* 2 holds 0.852 of 18153
+N* 3 holds 0.933 of 11012
+N* 4 holds 0.962 of 7332
+N* 5 holds 0.981 of 5215
+N* 6 holds 0.990 of 3899
+N* 7 holds 0.995 of 3024
+N* 8 holds 0.999 of 2407
+N* 9 holds 0.998 of 1967
+N* 10 holds 0.999 of 1632
+N* 11 holds 1.000 of 1379
+band N* 2 min value -0.4525 at theta 0.6070 w 0.1335
+band N* 3 min value -0.7282 at theta 0.4630 w 0.1335
+band N* 4 min value -1.0070 at theta 0.3730 w 0.1335
+band N* 5 min value -1.3307 at theta 0.3120 w 0.1335
+## exit code 0, wall time 37.3 s

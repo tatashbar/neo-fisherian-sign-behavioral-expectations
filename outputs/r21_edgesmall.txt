@@ -1,0 +1,20 @@
+$ cd code/r21 && python3 -B edgesmall.py
+w 0.1335 N 12 theta 0.1443 P_edge 0.0375431  theta*ln(P) -0.47362
+w 0.1335 N 16 theta 0.1103 P_edge 0.0116178  theta*ln(P) -0.49143
+w 0.1335 N 24 theta 0.0750 P_edge 0.000961943  theta*ln(P) -0.5207
+w 0.1335 N 32 theta 0.0568 P_edge 7.13558e-5  theta*ln(P) -0.54196
+w 0.1335 N 48 theta 0.0382 P_edge 3.33286e-7  theta*ln(P) -0.56986
+w 0.1335 N 64 theta 0.0288 P_edge 1.38777e-9  theta*ln(P) -0.58731
+w 0.0800 N 12 theta 0.1243 P_edge 0.209575  theta*ln(P) -0.19424
+w 0.0800 N 16 theta 0.0948 P_edge 0.122367  theta*ln(P) -0.19906
+w 0.0800 N 24 theta 0.0642 P_edge 0.0381307  theta*ln(P) -0.20977
+w 0.0800 N 32 theta 0.0486 P_edge 0.0109077  theta*ln(P) -0.21939
+w 0.0800 N 48 theta 0.0326 P_edge 0.000767199  theta*ln(P) -0.23411
+w 0.0800 N 64 theta 0.0246 P_edge 4.82023e-5  theta*ln(P) -0.24433
+w 0.0300 N 12 theta 0.1108 P_edge 0.617317  theta*ln(P) -0.053435
+w 0.0300 N 16 theta 0.0843 P_edge 0.530997  theta*ln(P) -0.053355
+w 0.0300 N 24 theta 0.0570 P_edge 0.386429  theta*ln(P) -0.054209
+w 0.0300 N 32 theta 0.0431 P_edge 0.27555  theta*ln(P) -0.05552
+w 0.0300 N 48 theta 0.0289 P_edge 0.132798  theta*ln(P) -0.058398
+w 0.0300 N 64 theta 0.0218 P_edge 0.0603431  theta*ln(P) -0.061133
+## exit code 0, wall time 11.8 s

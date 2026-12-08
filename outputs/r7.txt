@@ -1,0 +1,10 @@
+$ cd code && python3 -B r7.py
+Theorem S closed form vs recursion: max rel err 7.929914017260949e-07
+by N* (3 means >=3): [count, max crossings] {3: [1547, 1], 2: [533, 1], 1: [971, 1], 0: [829, 0]}
+d=0.05, gamma_bar=0.025: Jensen bound C=9.8, max crossings found=0
+d=0.05, gamma_bar=0.045: Jensen bound C=84.3, max crossings found=1
+d=0.1, gamma_bar=0.050: Jensen bound C=8.7, max crossings found=0
+d=0.1, gamma_bar=0.090: Jensen bound C=76.9, max crossings found=1
+d=0.2, gamma_bar=0.100: Jensen bound C=7.6, max crossings found=1
+d=0.2, gamma_bar=0.180: Jensen bound C=69.5, max crossings found=1
+## exit code 0, wall time 1838.5 s

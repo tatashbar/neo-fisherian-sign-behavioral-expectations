@@ -1,0 +1,3 @@
+$ cd code && python3 -B mono.py
+monotone paths tested 8000 negative impacts 0 min pi0/i0 0.0902
+## exit code 0, wall time 25.5 s
