@@ -1,6 +1,6 @@
 # When Does a Rate Hike Backfire? Behavioral Expectation Operators, Interest-Rate Pegs and the Sign of the Inflation Response
 
-Tohid Atashbar. Version v1.0, 8 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 14 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24980640 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24980641 .
 
@@ -45,7 +45,11 @@ for every number.
   way. For causal operators the response on impact is given exactly by the single weight that the forecast
   made at the announcement date puts on current outcomes (Theorem 13). For operators with nonnegative weights
   the conventional sign holds for every nonnegative path of the rate if and only if higher-order attention at
-  the announcement fades faster than `phi_s^k` (Theorem 18). For a persistent rise no coarser condition
+  the announcement fades faster than `phi_s^k` (Theorem 18). For convolution operators this becomes a
+  threshold in the sum `M` of the weights: with nonnegative weights summing to `M < phi_u` and a determinate
+  peg, the conventional sign holds at every horizon for every nonnegative path if and only if `M < phi_s`
+  (Corollary 19), cognitive discounting included, and a determinate causal convolution operator raises
+  inflation on impact if and only if `phi_s < M < phi_u` (Proposition 14). For a persistent rise no coarser condition
   decides the sign: the response on impact, as a function of persistence, can approximate any continuous
   function up to a scale factor (Theorem 22), while a bound limits the number of sign changes away from the knife edge
   (Theorem 24).
@@ -106,6 +110,16 @@ for every number.
 - Every number in Section 11, the random searches and the grid of 1,525 points included, is computed, not
   proved. So are the area shares of 61, 25 and 13.5 percent and the edge margins listed after Corollary 39.
 - The paper contains no empirical work.
+
+## Changes from version 1.0
+
+Version 1.1 adds part (iii) of Corollary 19, with its proof, and a paragraph on the threshold in the sum of the
+weights in Section 7; the second part of Proposition 14, with the extension of its proof, and one sentence in
+the paragraph after it; one sentence in the Introduction; a sixth open problem in the Conclusion; and an
+acknowledgement. The additions are proved by hand, for general parameters. In the proofs of Theorem 18 and Corollary 19
+the operator `R(phi_s) R(phi_u)` is now written `Q`, so that `M` stands for the sum of the weights. Apart from
+this, no other statement, proof, number,
+table or program has changed, and the numbering of the statements is the same as in version 1.0.
 
 ## How to check
 
